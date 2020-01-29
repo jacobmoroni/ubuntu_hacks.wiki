@@ -1,8 +1,5 @@
-# ubuntu_hacks
-my personal hacks and things that I want to remember about ubuntu (CTRL-SHIFT-M to preview in atom)
-
 ***
-## Command Line Stuff
+# Command Line Stuff
 * `ifconfig` -- see connection and networking information
 * `sudo nmtui` -- set up wifi in terminal
 * `hostname -I` --see own ip address
@@ -47,7 +44,7 @@ If you copy files out to NTFS or exfat memory it doesnt keep read write permissi
   `find </desired_location> -type d -print0 | xargs -0 chmod 0755`
 ***
 
-## General Ubuntu stuff
+# General Ubuntu stuff
 * `ctrl-alt-F1` through `F6` -- open terminal interface outside of GUI (helpful for recovery stuff)
 * `ctrl-alt-F7` --enters GUI interface mode (normal mode)
 
@@ -137,7 +134,7 @@ I have assigned it to `ctrl-super-m` on my computer.
   `git push --mirror github`
 ***
 
-## ROS Stuff
+# ROS Stuff
 
 * View an image streaming in ROS: `rosrun image_view image_view image:=<topic>` or `rqt_image_view` then select the topic in the gui
 * Echo a topic in ros repeating it in the same place rather than scrolling: `rostopic echo <topic> -c`
@@ -156,7 +153,7 @@ to url: https://api.ignitionrobotics.org
 
 ***
 
-## Python Stuff
+# Python Stuff
 * Breakpoints and debugging in python: `from IPython.core.debugger import set_trace` or `from ipdb import set_trace` or `from pdb import set trace` (Depending on whether you are using iPython or just normal python) then use `set_trace()` in the line you want to insert the break point. Then when in the debugging mode, C-n moves to the next line and it works just like iPython live editor.
 
 * if you messed up pip stuff, fix it with this
@@ -182,7 +179,7 @@ then reboot computer here
 the you are good to start installing packages using pip --user
 ***
 
-## Package/Program Install instructions
+# Package/Program Install instructions
 ### OpenScene Graph
 * to install openscene graph from ppa
 ```
