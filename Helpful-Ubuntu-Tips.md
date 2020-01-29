@@ -2,8 +2,7 @@
 my personal hacks and things that I want to remember about ubuntu (CTRL-SHIFT-M to preview in atom)
 
 ***
-### Command Line Stuff
-***
+## Command Line Stuff
 * `ifconfig` -- see connection and networking information
 * `sudo nmtui` -- set up wifi in terminal
 * `hostname -I` --see own ip address
@@ -46,10 +45,9 @@ If you copy files out to NTFS or exfat memory it doesnt keep read write permissi
 
 * set folders in folder to 755
   `find </desired_location> -type d -print0 | xargs -0 chmod 0755`
+***
 
-***
-### General Ubuntu stuff
-***
+## General Ubuntu stuff
 * `ctrl-alt-F1` through `F6` -- open terminal interface outside of GUI (helpful for recovery stuff)
 * `ctrl-alt-F7` --enters GUI interface mode (normal mode)
 
@@ -119,25 +117,6 @@ I have assigned it to `ctrl-super-m` on my computer.
     ```
     but replace `<fileLocation/filename.png>` with the actual location and filename you want (Reboot required to take effect). It seems like you might have to do this every time gnome updates. here is an example of the file url `url(file:///home/jacob/Pictures/background_green.jpg)`
 
-* z shell stuff
-
-    `sudo apt install curl vim git zsh`
-
-    first copy .zshrc to home,
-    run the following line to install oh-my-zsh
-
-    `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
-
-    copy the .zshrc file into home again to keep settings because the oh my zsh install overwrites some of them
-
-    then run
-
-    `chsh -s /bin/zsh $USER`
-
-     you will need to log out for this to take effect
-
-     also don't forget to change the ros sourced stuff from devel/setup.bash to devel/setup.zsh
-
 * change thumbnail size in nautilus.
 
   First make sure experimental view is disabled
@@ -156,70 +135,10 @@ I have assigned it to `ctrl-super-m` on my computer.
   `git remote add github https://yourLogin@github.com/yourLogin/yourRepoName.git`
 
   `git push --mirror github`
-
 ***
-### Package/Program Install instructions
-***
-* to install openscene graph from ppa
-```
-sudo add-apt-repository ppa:openmw/openmw
-sudo apt update
-sudo apt install openscenegraph-3.4 libopenscenegraph-3.4-dev
-```
 
-* to install java jdk 12
-  [instructions](http://ubuntuhandbook.org/index.php/2019/03/install-oracle-java-12-ubuntu-18-04-16-04/ "http://ubuntuhandbook.org/index.php/2019/03/install-oracle-java-12-ubuntu-18-04-16-04/")
+## ROS Stuff
 
-  ```shell
-  sudo add-apt-repository ppa:linuxuprising/java
-  sudo apt update
-  sudo apt install oracle-java12-installer
-  sudo apt install oracle-java12-set-default
-  ```
-
-* Tizen Studio prereqs:
-  this doesnt work...
-  as of 5-21-19 tizen studio doesnt support openjdk 11 so you need to install openjdk 8. acutally openjdk at all isnt really supported if you want to use the emulator. so skip the following and install oracle java 8
-
-  [here](https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-on-ubuntu-18-04 "instructions for openjdk8 install") are instructions to install it.
-  or
-  ```
-  sudo apt install default-jre
-  sudo apt install default-jdk
-  sudo apt install openjdk-8-jdk
-  sudo apt install openjdk-8-jre
-  ```
-  then `sudo update-alternatives --config java` and set to java 8
-
-  then `sudo update-alternatives --config javac` and set to java 8
-
-  HERE --> so as of writing this, openjdk doesnt let you open an emulator so you need oracle jdk 8 which 18.04 doesnt have a funcitoning ppm for. here is what I did that maybe works
-
-  download the tar.gz for jdk 8 [here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html "jdk8") then copy it into /usr/lib/jvm (with sudo)
-
-  then unpack and install it
-  `tar zxvf jdk-8uversion-linux-x64.tar.gz` <-- change the '8uversion' to whatever the file name is. then you need to change the symlinks to java and javac to point to this rather than whatever else you have. so go to /usr/bin and run `sudo ln -s /usr/lib/jvm/jdk1.8.0_211/bin/java java` but replace the jdk1.8.0... with whatever the installation is. then do it with javac too
-  check if it worked with java -version and javac -version
-
-  then the rest of the install from the tizen site should work
-  here are a couple other packages that it will prompt you to install if you havent installed them yet.
-  `sudo apt install libwebkitgtk-1.0-0 rpm2cpio libsdl1.2debian
-bridge-utils openvpn`
-
-  Need to do that stuff before installing tizen studio.
-
-* EIGEN --Be careful with this. I think `sudo apt install libeigen3-dev` works for just about all cases
-```
-   git clone https://github.com/eigenteam/eigen-git-mirror.git
-   cd eigen-git-mirror
-   git checkout tags/3.3.5
-   mkdir build && cd build
-   cmake ..
-   sudo make install
-```
-***
-### ROS Stuff
-***
 * View an image streaming in ROS: `rosrun image_view image_view image:=<topic>` or `rqt_image_view` then select the topic in the gui
 * Echo a topic in ros repeating it in the same place rather than scrolling: `rostopic echo <topic> -c`
 * Get info from mocap system: `rosrun vrpn_client_ros vrpn_client_node _server:=192.168.0.103 _refresh_tracker_frequency:=10`
@@ -236,8 +155,8 @@ url: https://api.ignitionfuel.org
 to url: https://api.ignitionrobotics.org
 
 ***
-### Python Stuff
-***
+
+## Python Stuff
 * Breakpoints and debugging in python: `from IPython.core.debugger import set_trace` or `from ipdb import set_trace` or `from pdb import set trace` (Depending on whether you are using iPython or just normal python) then use `set_trace()` in the line you want to insert the break point. Then when in the debugging mode, C-n moves to the next line and it works just like iPython live editor.
 
 * if you messed up pip stuff, fix it with this
@@ -261,32 +180,70 @@ do this for python2 if you managed to mess that one up too.
 then reboot computer here
 
 the you are good to start installing packages using pip --user
-
-
 ***
-### Files In Repo
+
+## Package/Program Install instructions
+### OpenScene Graph
+* to install openscene graph from ppa
+```
+sudo add-apt-repository ppa:openmw/openmw
+sudo apt update
+sudo apt install openscenegraph-3.4 libopenscenegraph-3.4-dev
+```
+
+### JAVA jdk 12
+* to install java jdk 12
+[instructions](http://ubuntuhandbook.org/index.php/2019/03/install-oracle-java-12-ubuntu-18-04-16-04/ "http://ubuntuhandbook.org/index.php/2019/03/install-oracle-java-12-ubuntu-18-04-16-04/")
+
+```shell
+sudo add-apt-repository ppa:linuxuprising/java
+sudo apt update
+sudo apt install oracle-java12-installer
+sudo apt install oracle-java12-set-default
+```
+
+### Tizen Studio Prereqs
+
+Had to do some weird stuff to get it to work on ubuntu 18.04
+
+[this doesnt work...]
+as of 5-21-19 tizen studio doesnt support openjdk 11 so you need to install openjdk 8. acutally openjdk at all isnt really supported if you want to use the emulator. so skip the following and install oracle java 8
+
+[here](https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-on-ubuntu-18-04 "instructions for openjdk8 install") are instructions to install it.
+or
+```
+sudo apt install default-jre
+sudo apt install default-jdk
+sudo apt install openjdk-8-jdk
+sudo apt install openjdk-8-jre
+```
+then `sudo update-alternatives --config java` and set to java 8
+
+then `sudo update-alternatives --config javac` and set to java 8
+
+THIS WORKS HERE --> so as of writing this, openjdk doesnt let you open an emulator so you need oracle jdk 8 which 18.04 doesnt have a funcitoning ppm for. here is what I did that maybe works
+
+download the tar.gz for jdk 8 [here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html "jdk8") then copy it into /usr/lib/jvm (with sudo)
+
+then unpack and install it
+`tar zxvf jdk-8uversion-linux-x64.tar.gz` <-- change the '8uversion' to whatever the file name is. then you need to change the symlinks to java and javac to point to this rather than whatever else you have. so go to /usr/bin and run `sudo ln -s /usr/lib/jvm/jdk1.8.0_211/bin/java java` but replace the jdk1.8.0... with whatever the installation is. then do it with javac too
+check if it worked with java -version and javac -version
+
+then the rest of the install from the tizen site should work
+here are a couple other packages that it will prompt you to install if you havent installed them yet.
+`sudo apt install libwebkitgtk-1.0-0 rpm2cpio libsdl1.2debian
+bridge-utils openvpn`
+
+Need to do that stuff before installing tizen studio.
+
+### Eigen
+* EIGEN --Be careful with this. I think `sudo apt install libeigen3-dev` works for just about all cases
+```
+   git clone https://github.com/eigenteam/eigen-git-mirror.git
+   cd eigen-git-mirror
+   git checkout tags/3.3.5
+   mkdir build && cd build
+   cmake ..
+   sudo make install
+```
 ***
-* resetusb.sh --resets usb drivers on computer. I use this when my computer stops detecting stuff like my keyboard
-
-The next few files are to set up terminator to run like guake
-* terminator config. --sets up shortcuts for terminator to work how I like it. first install terminator `sudo apt intall terminator` then copy the terminator folder into the .config folder in home `cp -r terminator ~/.config/` then set the default terminal back to gnome-terminal.wrapper with `sudo update-alternatives --config x-terminal-emulator` so <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> still opens a normal terminal. [If the `terminator-daemon` and `terminator.desktop` files are used then this next step is unnecessary because there will always be an instance of terminator running] then create a new keyboard shortcut for terminator `Settings->Devices->Keyboard->New Custom Shortcut` with the following information
-
-  ![image](images/terminator_shortcut.png "terminator shortcut")
-
-* terminator-daemon -- this file will auto re-launch terminator if it is ever closed so that it behaves like guake. copy it into `/usr/local/bin` and make sure it is executable
-
-* terminator.desktop -- this needs to be placed in the `~/.config/autostart` folder so that it will run the `terminator-daemon` script on start to keep terminator always running. Now <kbd>F1</kbd> will always bring up terminator.
-
-* [this doesnt always work so I dont use it anymore] callterm.sh --alternatively, copy this file into /usr/bin and make sure it is still executable. then set the <kbd>F1</kbd> key as the shortcut to callterm.sh. This will open an instance of terminator if there is not one already open. Or if there is one already open, it will show it (<kbd>F1</kbd> is already the hide/show key for terminator in the config file)
-
-Some dot files
-* .aliases -- aliases for navigating faster
-* .vimrc -- personal vim settings. need to firs install vundle with `git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim` then run :PluginInstall to add plugins. You complete me must also be installed from source with `cd ~/.vim/bundle/YouCompleteMe` then `./install.py --clang-completer` more info from Devon's repo [here](https://github.com/DevonMorris/dotfiles,"https://github.com/DevonMorris/dotfiles") to get rid of `Disabling ros.vim: Vim with +python is required` error run `sudo apt install vim-gtk-py2` then `sudo update-alternatives --config vim` then choose the gtkpy2 option
-* .tmux.conf and .tmux.conf.local --my tmux settings. I got them from [this site](https://github.com/gpakosz/.tmux "https://github.com/gpakosz/.tmux"). Another good resource for shortcuts and hotkeys for tmux can be found [here](https://gist.github.com/MohamedAlaa/2961058,"https://gist.github.com/MohamedAlaa/2961058").
-
-* .zshrc shell script for zshell
-
-* /atom contains files and instructions on how to install atom the way I like it
-
-* ipython_config.py -- copy this file into ~/.ipython/profile_default. This is for ipython with python 2.7 could be a little different with python3.5. This is to automatically import numpy and matplotlib everytime you open ipython. You can also add other ipython environment stuff here
-

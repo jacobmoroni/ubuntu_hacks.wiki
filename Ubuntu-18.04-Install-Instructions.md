@@ -76,6 +76,7 @@ This is good to do next because it will install a lot of other dependencies that
 
 This will install ROS and python and pip install a lot of python packages as well
 ***
+
 ## Gnome Extensions
 I like to use a few gnome extensions. 
 
@@ -102,9 +103,25 @@ sudo apt install zsh terminator guake
 ```
 
 ### VIM
-install and setup vim with `./setupvim.sh` in repo
-### ohmyzsh
-* follow README instructions to set up ohmyzsh
+* install and setup vim with `./setupvim.sh` in repo
+### ohmyzsh & zshell
+* run the following line to install oh-my-zsh
+
+```
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
+```
+
+* copy the .zshrc file into the home directory
+
+* then run to change shells to z shell
+
+```
+chsh -s /bin/zsh $USER
+```
+* you will need to log out for this to take effect
+
+* also don't forget to change the ros sourced stuff from devel/setup.bash to devel/setup.zsh
+  
 ### terminator
 * follow README instructions to set up terminator
 ### guake
