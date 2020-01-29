@@ -1,7 +1,11 @@
 [Command Line Stuff](#command-line-stuff)
+
 [General Ubuntu Stuff](#general-ubuntu-stuff)
+
 [Ros Stuff](#ros-stuff)
+
 [Python Stuff](#python-stuff)
+
 [Package and Program installation stuff](#packageprogram-install-instructions)
 
 ***
