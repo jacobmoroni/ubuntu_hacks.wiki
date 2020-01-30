@@ -54,7 +54,7 @@ sudo dpkg -i google-chrome-stable_current_amd64.deb
 
 ## Install Some Helpful Packages
 ```shell
-sudo apt install htop vim vim-gtk curl git ssh
+sudo apt install htop vim vim-gtk curl git ssh git-gui
 ```
 ***
 
