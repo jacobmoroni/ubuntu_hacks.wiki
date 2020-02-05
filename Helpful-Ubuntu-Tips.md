@@ -101,6 +101,7 @@ I have assigned it to `ctrl-super-m` on my computer.
     `sudo apt install dconf-tools`
   2. Disable caps lock and reenable it as pressing both shift keys at once:
     `setxkbmap -option "caps:none" && setxkbmap -option "shift:both_capslock"`
+  3. Optionally set <KBD>Caps</KBD> as extra <KBD>Ctrl</KBD> with `setxkbmap -option "caps:ctrl_modifier"`
 
 * Change Login Screen in ubuntu 18.04
   1. edit /usr/share/gnome-shell/theme/ubuntu.css file (with sudo)
