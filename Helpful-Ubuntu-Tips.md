@@ -46,12 +46,14 @@
 
 * `-j<number>` and `-l<number>` -- used for cmake and catkin make to control how many threads you want. On an i7 you can usually do twice the ammount of threads as you have cores the `-l` is for load sharing, to prevent overloading your cores. Use these to speed up builds or slow them down to prevent crashing
 
-If you copy files out to NTFS or exfat memory it doesnt keep read write permissions so when you copy it back, you need to fix the permisions. this lets you fix those with a single command
-* set files in folder to 644
+* If you copy files out to NTFS or exfat memory it doesnt keep read write permissions so when you copy it back, you need to fix the permisions. this lets you fix those with a single command
+  * set files in folder to 644
   `find </desired_location> -type f -print0 | xargs -0 chmod 0644`
 
-* set folders in folder to 755
+  * set folders in folder to 755
   `find </desired_location> -type d -print0 | xargs -0 chmod 0755`
+
+* Convert files in bulk from .CR2 to .jpg `parallel convert {} {.}.jpg ::: *.CR2` Runs parallel to convert as quickly as possible.
 ***
 
 # General Ubuntu stuff
