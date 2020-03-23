@@ -142,6 +142,26 @@ I have assigned it to `ctrl-super-m` on my computer.
   `git remote add github https://yourLogin@github.com/yourLogin/yourRepoName.git`
 
   `git push --mirror github`
+
+* To set up chrome webpages as desktop apps: 
+    
+    1. Click the 3 dots on the top-right corner
+    2. Click More tools
+    3. Click Create shortcut...
+    4. Select the Open as window checkbox
+
+    Chrome > Version 70 (Update for new versions of Chrome, where no Open as window checkbox appears):
+
+    1. Click the 3 dots on the top-right corner
+    2. Click More tools
+    3. Click Create shortcut...
+    4. Click Create
+    5. Navigate to chrome://apps
+    6. Right-click on the new app
+    7. Click Open as window
+
+  Then once they are created, if you double click on the desktop icons created, then click trust and launch, you will be able to add them to startup (with gnome-tweaks)
+  if you right click on the icon and click properties there is a line that says command. that is the command that will launch from the command line. so you can use that to set up aliases.
 ***
 
 # ROS Stuff
