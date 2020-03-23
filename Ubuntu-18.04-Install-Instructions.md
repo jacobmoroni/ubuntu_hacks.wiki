@@ -200,6 +200,11 @@ source ~/workspaces/anansi_ros/devel/setup.bash --extend
 
 I had a problem getting my CLion to build right in debug mode (breakpoints werent really working)
 I eventually got it to work. I think it was looking at the normal ROS executables instead of the ones that clion makes. I think what fixed the problem is that I filled in the <kbd>settings -> Build, Execution, Depolyment -> CMAKE</kbd> generation path field with what is already greyed out in there. `cmake-build-debug`
+
+^^^ This didn't seem to fix the problem all the way. If I ever built the ros one the problem would come back. So far it seems like it works to make the generation path field `../build` to point to the ros build then they arent stepping on toes. That may work.
+
+To make the desktop icon source ROS correctly edit the EXEC line of the correct clion.desktop file (mine is in `/usr/share/applications/clion.desktop`) to say `Exec=bash(or zsh) -i -c "/path/to/clion/bin/clion.sh" %f`
+
 ***
 
 ## Install VSCODE
