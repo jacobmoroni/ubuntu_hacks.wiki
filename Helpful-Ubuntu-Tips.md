@@ -184,6 +184,12 @@ _TIMEOUT_SIGTERM = 0.5 #seconds```
 url: https://api.ignitionfuel.org
 to url: https://api.ignitionrobotics.org
 
+* using python3 with ROS: 
+  * at top of python files include `#!/usr/bin/env python3` rather than `#!/usr/bin/env python`
+  * for rosbag: 
+    * pip3 install pycryptodome pycryptodomex gnupg
+    * tf.transformations does not appear to work with python3
+
 ***
 
 # Python Stuff
