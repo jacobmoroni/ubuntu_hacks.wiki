@@ -205,6 +205,10 @@ I eventually got it to work. I think it was looking at the normal ROS executable
 
 To make the desktop icon source ROS correctly edit the EXEC line of the correct clion.desktop file (mine is in `/usr/share/applications/clion.desktop`) to say `Exec=bash(or zsh) -i -c "/path/to/clion/bin/clion.sh" %f`
 
+this was one of the build flags `-DCATKIN_DEVEL_PREFIX:PATH=/home/jacobolson/workspaces/anansi_ros/devel` but clion just started acting strange. maybe an update thing? so I am removing it to try that, and I am trying to go back to building in its own build foler rather than ros
+
+I found out that something in my system wanted clion to be launched from bash. (probably the ROS plugin that I installed) so that is what was breaking it.
+
 ***
 
 ## Install VSCODE
