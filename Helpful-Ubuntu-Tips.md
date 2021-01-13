@@ -165,6 +165,31 @@ I have assigned it to `ctrl-super-m` on my computer.
 
   Then once they are created, if you double click on the desktop icons created, then click trust and launch, you will be able to add them to startup (with gnome-tweaks)
   if you right click on the icon and click properties there is a line that says command. that is the command that will launch from the command line. so you can use that to set up aliases.
+
+* I recently did a firmware update and my computer stopped booting into ubuntu. The problem ended up being that the EFI (booting) partition got marked hidden so it could only boot to windows. I will detail things that I did to fix it to remember in case it happens again. The way I fixed it was
+  1.  Using a bootable linux flashdrive to boot into linux (just use the `Try Ubuntu without Installing` option) and install some stuff.
+      * side note with this: When I was trying to boot into the bootable drive I was just getting pixelated lines accross my screen. The fix to this is detailed [here](https://www.udoo.org/docs-bolt/Operating_Systems/Linux/Known_issues.html). But I will include the gist of it here in case that site dies. You need to add the `nomodeset` parameter to the to grub. to do this:
+      * Procedure to add nomodeset to grub:
+
+        * Stop the installation to the grub menu.
+        * Press `e` to edit the menu entry you choose (e.g Try Ubuntu Without Installing) and it will lead to edit the boot parameters.
+        * Find the line which ends with `quiet splash` and add `nomodeset` in front of it. So it becomes `nomodeset quiet splash`. Whatever is there in front of it leave it as it is just add `nomodeset` in front of `quiet splash`.
+        * Press <kbd>Ctrl+X</kbd> or <kbd>F10</kbd> to boot with this new parameter.
+  2. Once you can actually boot into linux from the flash drive. You need to install `boot-repair` there are pretty good instructions [here](https://help.ubuntu.com/community/Boot-Repair) but once again, I'll go through what I actually had to do to get it to work.
+      *   either from an Ubuntu live-session (boot your computer on a Ubuntu live-CD or live-USB then choose "Try Ubuntu") or from your installed Ubuntu session (if you can access it)
+
+      * connect to the Internet
+
+      * open a new Terminal, then type the following commands (press Enter after each line):
+
+      ```
+      sudo add-apt-repository ppa:yannubuntu/boot-repair
+      sudo apt-get update
+      sudo apt-get install -y boot-repair && boot-repair
+      ```
+
+      * then after boot-repair opens, click `Recommended Repair` and hopefully that will just work.
+        * when I ran it it was complaining that there was not ESP partition. But really there was. It was just hidden. to fix it i ran `gparted` right clicked on the EFI partition and then clicked manage flags. then unchecked the `hidden` flag and closed gparted. Then when I ran it again it fixed my issue.
 ***
 
 # ROS Stuff
