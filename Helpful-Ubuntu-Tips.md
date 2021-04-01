@@ -54,6 +54,13 @@
   `find </desired_location> -type d -print0 | xargs -0 chmod 0755`
 
 * Convert files in bulk from .CR2 to .jpg `parallel convert {} {.}.jpg ::: *.CR2` Runs parallel to convert as quickly as possible.
+* `screen` usage tips
+  * install with `sudo apt install screen`
+  * start a new screen `screen -S <name>`
+  * detach from screen <kbd>Ctrl + a</kbd>  <kbd>d</kbd> 
+  * see currently running screens `screen -ls`
+  * reatach to a screen `screen -r` if you have only one, or `screen -r <session ID>` to reattach to a specific on (`sreen -ls` shows the session ID next to the name)
+  * [here](https://linuxize.com/post/how-to-use-linux-screen/) is some more stuff if that isnt enough 
 ***
 
 # General Ubuntu stuff
