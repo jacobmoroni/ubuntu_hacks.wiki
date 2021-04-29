@@ -18,7 +18,8 @@
 `strings /dev/<partition> | grep -c $[<lines>*2] "<exact text>" >  </some/file/on/another/partition/file.txt>` Replace <partition> with the partition that your files were on, replace <lines> with how many lines you want to search in either direction when you find the text. Replace <exact text> with exact text you know was in your file. This will a text file with all of the bits from your file where it found the exact text you searched for + #of lines in each direction. The new partition where you create the txt file can be a partition on a flash drive or an external hard drive.
 * `sudo fdisk -l` --show partitions on your computer
 * `nmap -sP 192.168.0.1/24` --See all IP addresses on network
-* ssh <username>@<IPaddress> --SSH into another computer
+* `ssh <username>@<IPaddress>` --SSH into another computer
+* `ssh-copy-id <username>@<hostname>.local` remember the password after you log in so you dont need it anymore
 * `ps -ax` --shows all running processes
 * `ps -ax | grep <desired program>` --search all processes for a desired program (use this if you need to kill something)
 * `kill <process number>` -- kill a process. Replace <process number with number returned from `ps -ax | grep <S program>`

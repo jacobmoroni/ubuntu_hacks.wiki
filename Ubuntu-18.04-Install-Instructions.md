@@ -54,8 +54,12 @@ sudo dpkg -i google-chrome-stable_current_amd64.deb
 
 ## Install Some Helpful Packages
 ```shell
-sudo apt install htop vim vim-gtk curl git ssh git-gui
+sudo apt install htop vim vim-gtk curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils
 ```
+- the usb-creator-gtk (called startup disk creator) is good for making bootable drives
+- baobab (called disk usage analyzer)
+- the avahi stuff is nice to find hosntames and stuff on a network 
+
 ***
 
 ## Set up SSH stuff
@@ -92,14 +96,14 @@ sudo apt install gnome-tweaks chrome-gnome-shell gnome-shell-extensions
 ```
 sudo apt install gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0 gnome-system-monitor
 ```
-* I Installed topicons, openweather, gnomestatspro, system-monitor, and gTile
+* I Installed topicons, openweather, gnomestatspro, system-monitor, gTile, muti monitors add-on, sound input & output device chooser
 ***
 
 ## Addidtional Programs
 I use some programs that use config files that I have set up in my [ubuntu_hacks repo](https://github.com/jacobmoroni/ubuntu_hacks)
 
 ```
-sudo apt install zsh terminator guake
+sudo apt install zsh terminator guake tmux -y
 ```
 
 ### VIM
@@ -234,4 +238,5 @@ sudo apt install code
 ```
 pip install ipython pyqtgraph --user
 ```
+also use the install script in the `dronehunter_analysis_tools` repo for those to all work
 ***
