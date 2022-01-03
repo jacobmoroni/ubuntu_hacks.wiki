@@ -76,10 +76,9 @@ ssh-keygen -t rsa -b 4096 -C "email@example.com"
 ## Install ROS and other dependencies
 This is good to do next because it will install a lot of other dependencies that you will need
 
-* best to do it with the update_dependencies script because that handles ros and all of the other dependencies that we need here. it is in [anansi_dev_tools/flight_computer_setup](https://gitlab.com/fortem/anansi_dev_tools) just clone this repo.
-* before you run the script, make sure that the folder that you have installed it into is in the `possible_code_dirs` arguement on line 14
-  * for exmaple: I install this is a directory called workspaces in my home directory so I add this on to the end `"${USER_HOME}/workspaces"`
-* then run the script `./update_dependencies.sh`
+* clone [dronehunter-dev](https://gitlab.com/fortem/dronehunter/dronehunter-dev)
+* submodule update: `git submodule update --init --recursive`
+* run `dronehunter-dev/anansi_ros/src/anansi_updater/scripts/update_dependencies_deep.sh`
 
 This will install ROS and python and pip install a lot of python packages as well
 ***
@@ -99,7 +98,7 @@ sudo apt install gnome-tweaks chrome-gnome-shell gnome-shell-extensions
 ```
 sudo apt install gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0 gnome-system-monitor
 ```
-* I Installed topicons, openweather, gnomestatspro, system-monitor, gTile, muti monitors add-on, sound input & output device chooser
+* I Installed openweather, gnomestatspro, system-monitor, gTile, muti monitors add-on, sound input & output device chooser
 ***
 
 ## Addidtional Programs
@@ -136,12 +135,6 @@ copy guake.desktop into autostart with
 ```
 cp /usr/share/applications/guake.desktop ~/.config/autostart/
 ```
-* guake has an issue in ubunty 18.04 apt repo that causes it to crash when trying to exit. this is the fix
-It's a Python indenting issue.
-https://github.com/Guake/guake/commit/f8699b4be6c058fd58a33a1d783cd404e9076b0e
-
-    * In current 18.04 package (guake 3.0.5-1), it's this file (line 1420):`/usr/lib/python3/dist-packages/guake/guake_app.py`
- (it wont be fixed in the apt repos)
 ***
 
 ## Set Up DroneHunter Repos
