@@ -157,7 +157,7 @@ export PATH=$PATH:$JAVA_HOME/bin
 ***
 
 ## Install Slack
-this adds slacke to the apt repos and adds it to start on boot
+this adds slack to the apt repos and adds it to start on boot
 ```shell
 wget https://downloads.slack-edge.com/linux_releases/slack-desktop-4.0.2-amd64.deb
 ```
@@ -172,6 +172,7 @@ cp /usr/share/applications/slack.desktop ~/.config/autostart
 ## Installing Jetbrains Programs
 [This guy](https://github.com/JonasGroeger/jetbrains-ppa
 ) set up a ppa to get the latest so they just install and update with apt
+
 To use, call this to add the repos
 
 ```
@@ -179,7 +180,7 @@ curl -s https://s3.eu-central-1.amazonaws.com/jetbrains-ppa/0xA6E8698A.pub.asc |
 echo "deb http://jetbrains-ppa.s3-website.eu-central-1.amazonaws.com bionic main" | sudo tee /etc/apt/sources.list.d/jetbrains-ppa.list > /dev/null
 ```
 ```
-sudo apt-get update
+sudo apt update
 ```
 
 * then install them
@@ -194,7 +195,7 @@ To get the clion.desktop to build with ROS enabled. add this to the ~/.profile
 
     NOTE: This isnt working all the way for me, maybe a zshell thing?
 ```
-source /opt/ros/melodic/setup.bash
+source /opt/ros/noetic/setup.bash
 source ~/workspaces/anansi_ros/devel/setup.bash --extend
 ```
 
