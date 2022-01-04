@@ -205,6 +205,10 @@ Generator: `Unix Makefiles`
 CMake options: `-G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DWITH_VISUAL=All -DCATKIN_DEVEL_PREFIX:PATH=/home/jacobolson/workspaces/dronehunter-dev/anansi_ros/devel`
 Build directory: `../build`
 
+To get clion to use same clang tidy that we do:
+go to <kbd>settings->Languages & Frameworks->Clang-Tidy</kbd> and check box for Use external Clang-Tidy instead of the built in one
+then select the .clang-tidy file in anansi-ros
+
 
 To make the desktop icon source ROS correctly edit the EXEC line of the correct clion.desktop file (mine is in `/usr/share/applications/clion.desktop`) to say `Exec=bash(or zsh) -i -c "/path/to/clion/bin/clion.sh" %f`
 
