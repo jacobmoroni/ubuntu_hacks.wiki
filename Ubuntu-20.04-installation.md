@@ -199,16 +199,14 @@ source /opt/ros/noetic/setup.bash
 source ~/workspaces/anansi_ros/devel/setup.bash --extend
 ```
 
-I had a problem getting my CLion to build right in debug mode (breakpoints werent really working)
-I eventually got it to work. I think it was looking at the normal ROS executables instead of the ones that clion makes. I think what fixed the problem is that I filled in the <kbd>settings -> Build, Execution, Depolyment -> CMAKE</kbd> generation path field with what is already greyed out in there. `cmake-build-debug`
+I think I have settled on these settings to get it to play nice with ros (This still requires opening from command line):
+<kbd>settings -> Build, Execution, Depolyment -> CMAKE</kbd> 
+Generator: `Unix Makefiles`
+CMake options: `-G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DWITH_VISUAL=All -DCATKIN_DEVEL_PREFIX:PATH=/home/jacobolson/workspaces/dronehunter-dev/anansi_ros/devel`
+Build directory: `../build`
 
-^^^ This didn't seem to fix the problem all the way. If I ever built the ros one the problem would come back. So far it seems like it works to make the generation path field `../build` to point to the ros build then they arent stepping on toes. That may work.
 
 To make the desktop icon source ROS correctly edit the EXEC line of the correct clion.desktop file (mine is in `/usr/share/applications/clion.desktop`) to say `Exec=bash(or zsh) -i -c "/path/to/clion/bin/clion.sh" %f`
-
-this was one of the build flags `-DCATKIN_DEVEL_PREFIX:PATH=/home/jacobolson/workspaces/anansi_ros/devel` but clion just started acting strange. maybe an update thing? so I am removing it to try that, and I am trying to go back to building in its own build foler rather than ros
-
-I found out that something in my system wanted clion to be launched from bash. (probably the ROS plugin that I installed) so that is what was breaking it.
 
 ***
 
