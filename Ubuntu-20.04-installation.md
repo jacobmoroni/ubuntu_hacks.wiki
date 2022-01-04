@@ -57,11 +57,12 @@ rm google-chrome-stable_current_amd64.deb
 
 ## Install Some Helpful Packages
 ```shell
-sudo apt install htop vim vim-gtk curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils
+sudo apt install htop vim vim-gtk curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils freeglut3-dev
 ```
 - the usb-creator-gtk (called startup disk creator) is good for making bootable drives
 - baobab (called disk usage analyzer)
 - the avahi stuff is nice to find hosntames and stuff on a network 
+- freeglut3-dev is what enables the visuals in the anansi_ros tests with GLUT
 
 ***
 
