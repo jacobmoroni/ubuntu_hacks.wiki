@@ -240,3 +240,10 @@ pip install ipython pyqtgraph --user
 ```
 also use the install script in the `dronehunter_analysis_tools` repo for those to all work
 ***
+
+## Sophos and VPN
+
+Sohpos (AntiVirus): follow instructions in [Employee Technical Guide](https://docs.google.com/document/d/1QgfnpKndx9NE_n-PmdpTMIC-qfKPInVP3fr96ljppWw/edit?usp=sharing) (search sophos)
+
+VPN (NetExtender): search netextender in Employee Technical Guide and follow instructions
+
