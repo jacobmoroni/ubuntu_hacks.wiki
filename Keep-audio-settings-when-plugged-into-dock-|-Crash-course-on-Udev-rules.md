@@ -164,6 +164,38 @@ So... Update on this. It didnt work. Turns out 2 things were wrong.
     `sudo -u <username> pactl --server "unix:/run/user/$(id -u <username>)/pulse/native" <command>` 
 
     and replace the `<username>` with your username and `<command>` with the command you want to run
+    for the sake of not feeling like this was a complete waste of time. here are the scripts I ended up on with that:
+
+`/etc/udev/rules.d/99-dock-connected.rules`
+```bash
+#KERNEL=="controlC2", SUBSYSTEM=="sound", ACTION=="add", RUN+="/bin/thinkpad_dock_added.sh"
+SUBSYSTEM=="sound", ACTION=="change", RUN+="/bin/thinkpad_dock_added.sh"
+```
+`/bin/thinkpad_dock_added.sh`
+```bash
+#!/bin/bash
+echo "running this audio change script $(date)" >> /home/jacobolson/testing.log &
+{
+  #sleep 10
+  if [[ $(sudo -u jacobolson pactl --server "unix:/run/user/1000/pulse/native" info | grep "Lenovo_ThinkPad_Thunderbolt_3_Dock_USB_Audio") ]]; then
+  #eval $(pactl set-default-sink alsa_output.pci-0000_00_1f.3.analog-stereo) 
+  #eval $(pactl set-default-source alsa_input.pci-0000_00_1f.3.analog-stereo) 
+    eval $(sudo -u jacobolson pactl --server "unix:/run/user/1000/pulse/native" set-default-sink alsa_output.pci-0000_00_1f.3.analog-stereo)
+    eval $(sudo -u jacobolson pactl --server "unix:/run/user/1000/pulse/native" set-default-source alsa_input.pci-0000_00_1f.3.analog-stereo)
+    echo "Set default audio $(date)" >> /home/jacobolson/testing.log
+  else
+    result=$(sudo -u jacobolson pactl --server "unix:/run/user/1000/pulse/native" list short sinks)
+    echo $result >> /home/jacobolson/testing.log
+    result2=$(pactl list short sources)
+    echo $result2 >> /home/jacobolson/testing.log
+    echo "this did not find the dock $(date)" >> /home/jacobolson/testing.log
+  fi
+}
+
+#sudo -u jacobolson pactl --server "unix:/run/user/1000/pulse/native" set-default-sink alsa_output.pci-0000_00_1f.3.analog-stereo
+#sudo -u jacobolson pactl --server "unix:/run/user/1000/pulse/native" set-default-source alsa_input.pci-0000_00_1f.3.analog-stereo
+```
+there is a similar example on [this](https://wiki.archlinux.org/title/PulseAudio/Examples#Set_the_default_output_sink_profile) site. But it is a bit different. So maybe a slightly different implementation could have worked.
 
 2. The event I was trying to catch for the udev rule seems to be right before the audio settings changed, so I couldnt get it to actually work because it would wait until after the script was run to change my audio settings to the dock. I never figured this out but I found a few ways around it.
     - theoretically I could have called a systemd.service from the udev rule and that could have set the setting, but that was another rabbit hole that I didnt feel like going down
