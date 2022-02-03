@@ -152,3 +152,32 @@ Here are some of the sites I used to make this. Here for a deeper dive if needed
 - [laptop lid and dock scripts](https://help.ubuntu.com/community/LaptopLidAndDockScripts)
 - [pulse audio examples](https://wiki.archlinux.org/title/PulseAudio/Examples#Set_the_default_output_sink_profile)
 - [call a service with udev](https://wiki.archlinux.org/title/PulseAudio/Examples#Set_the_default_output_sink_profile)
+
+
+So... Update on this. It didnt work. Turns out 2 things were wrong. 
+1. pactl has to be run as a user not sudo, and the udev rules are run as sudo from what I gather. there is a work-around for that. you just have to change the command from 
+
+    `pactl <command>` 
+
+    to 
+
+    `sudo -u <username> pactl --server "unix:/run/user/$(id -u <username>)/pulse/native" <command>` 
+
+    and replace the `<username>` with your username and `<command>` with the command you want to run
+
+2. The event I was trying to catch for the udev rule seems to be right before the audio settings changed, so I couldnt get it to actually work because it would wait until after the script was run to change my audio settings to the dock. I never figured this out but I found a few ways around it.
+    - theoretically I could have called a systemd.service from the udev rule and that could have set the setting, but that was another rabbit hole that I didnt feel like going down
+    - I created an alias that ran the following to let me at least switch to internal audio quickly when needed
+     ```
+     pactl set-default-sink alsa_output.pci-0000_00_1f.3.analog-stereo
+     pactl set-default-source alsa_input.pci-0000_00_1f.3.analog-stereo
+     ```
+    - I created a script with the above lines and mapped that to a keyboard shortcut <kbd>Shift</kbd> + <kbd>F1</kbd> to make it even faster
+
+Then I stumbled across the easy solution that I should have just done from the beginning. I installed `pavucontrol` (sudo apt install) and then in there you can just turn off an audio device and it wont switch to that [here](https://askubuntu.com/questions/666724/how-to-exclude-certain-device-from-being-grabbed-by-pulseaudio) is the link to the answer, but this is what it says:
+
+run `pavucontrol` in a terminal or via your desktop.
+
+ - First select the Output Devices tab and make sure the drop down in the lower right corner is set to All output devices.
+ - Then select the Configuration tab.
+ - Find the device you want Pulse to ignore and select off in the profile drop-down.
