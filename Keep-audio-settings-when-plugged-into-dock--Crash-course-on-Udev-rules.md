@@ -150,3 +150,5 @@ Here are some of the sites I used to make this. Here for a deeper dive if needed
 - [basic udev rules](https://linuxconfig.org/tutorial-on-how-to-write-basic-udev-rules-in-linux)
 - [device detection management](https://www.tecmint.com/udev-for-device-detection-management-in-linux/)
 - [laptop lid and dock scripts](https://help.ubuntu.com/community/LaptopLidAndDockScripts)
+- [pulse audio examples](https://wiki.archlinux.org/title/PulseAudio/Examples#Set_the_default_output_sink_profile)
+- [call a service with udev](https://wiki.archlinux.org/title/PulseAudio/Examples#Set_the_default_output_sink_profile)
