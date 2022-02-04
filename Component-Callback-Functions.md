@@ -1,7 +1,7 @@
 Call a function in a parent or different child(component) of the parent from one of its children(component)
 
 In the child class
-
+```c++
 class ChildClass {
 public:
   void whateverFunction(int whatever_args) {
@@ -19,18 +19,22 @@ public:
 protected:
   std::function<void(const DataType&)> event_handler_;
 }
-In the parent class constructor:
-
+```
+In the parent class constructor: 
+```c++
 ParentClass() {
   child_class->setEventHandler([this](const DataType& data) {
     other_class->handlingFunction(data);
   });
 }
-In the other class:
 
+```
+In the other class:
+```c++
 class OtherClass {
 public:
   void handlingFuntion(const DataType& data) {
     //Do something with the data passed from ChildClass
   }
 }
+```
