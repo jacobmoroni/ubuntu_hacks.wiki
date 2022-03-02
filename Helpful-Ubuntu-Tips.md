@@ -315,4 +315,11 @@ Need to do that stuff before installing tizen studio.
    cmake ..
    sudo make install
 ```
+
+### VLC
+[This](https://www.vlchelp.com/stop-hd-video-from-freezing-vlc/) is a very handy tip on how to prevent VLC from freezing when playing hd video
+
+I included a plugin that will allow jumping back a single frame as well. it is included in `dotfiles/JumpToTimeV3.lua`. 
+copy that file into `/usr/lib/x86_64-linux-gnu/vlc/lua/extensions/` then when you open vlc under the <kbd>View</kbd> menu click on <kbd>Jump To Time (Previous Frame) v3</kbd> and it opens a little gui that lets you jump one frame at a time (or any ammount of time for that matter)
+
 ***
