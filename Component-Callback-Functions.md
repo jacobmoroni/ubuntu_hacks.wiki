@@ -14,7 +14,7 @@ public:
   }
    
   // Function pointer set externally
-  void setEventHandler(std::function<void(const DataType&)> callback) {event_handler_ = callback}
+  void setEventHandler(std::function<void(const DataType&)> callback) { event_handler_ = callback; }
   
 protected:
   std::function<void(const DataType&)> event_handler_;
