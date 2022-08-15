@@ -62,6 +62,9 @@
   * see currently running screens `screen -ls`
   * reatach to a screen `screen -r` if you have only one, or `screen -r <session ID>` to reattach to a specific on (`sreen -ls` shows the session ID next to the name)
   * [here](https://linuxize.com/post/how-to-use-linux-screen/) is some more stuff if that isnt enough 
+
+* Undo an uzip command: `unzip -l filename |  awk 'BEGIN { OFS="" ; ORS="" } ; { for ( i=4; i<NF; i++ ) print $i " "; print $NF "\n" }' | xargs -I{} rm -v {}
+` this scrapes through the files and deletes them. the last time I wrote this, it didnt remove the empty directories though so it isnt perfect. but it helped a lot:
 ***
 
 # General Ubuntu stuff
