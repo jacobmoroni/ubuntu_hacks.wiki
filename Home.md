@@ -1,1 +1,5 @@
-Welcome to the ubuntu_hacks wiki!
+- [Helpful Tips I Have Come Accross](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Helpful-Ubuntu-Tips)
+- [Audio Settings and udev rules](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Keep-audio-settings-when-plugged-into-dock--Crash-course-on-Udev-rules)
+- [Callback Functions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Component-Callback-Functions)
+- [Ubuntu 18.04 Install Instructions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Ubuntu-18.04-Install-Instructions)
+- [Ubuntu 20.04 Install Instructions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Ubuntu-20.04-installation)

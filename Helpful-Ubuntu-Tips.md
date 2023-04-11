@@ -62,6 +62,9 @@
   * see currently running screens `screen -ls`
   * reatach to a screen `screen -r` if you have only one, or `screen -r <session ID>` to reattach to a specific on (`sreen -ls` shows the session ID next to the name)
   * [here](https://linuxize.com/post/how-to-use-linux-screen/) is some more stuff if that isnt enough 
+
+* Undo an uzip command: `unzip -l filename |  awk 'BEGIN { OFS="" ; ORS="" } ; { for ( i=4; i<NF; i++ ) print $i " "; print $NF "\n" }' | xargs -I{} rm -v {}
+` this scrapes through the files and deletes them. the last time I wrote this, it didnt remove the empty directories though so it isnt perfect. but it helped a lot:
 ***
 
 # General Ubuntu stuff
@@ -315,4 +318,11 @@ Need to do that stuff before installing tizen studio.
    cmake ..
    sudo make install
 ```
+
+### VLC
+[This](https://www.vlchelp.com/stop-hd-video-from-freezing-vlc/) is a very handy tip on how to prevent VLC from freezing when playing hd video
+
+I included a plugin that will allow jumping back a single frame as well. it is included in `dotfiles/JumpToTimeV3.lua`. 
+copy that file into `/usr/lib/x86_64-linux-gnu/vlc/lua/extensions/` then when you open vlc under the <kbd>View</kbd> menu click on <kbd>Jump To Time (Previous Frame) v3</kbd> and it opens a little gui that lets you jump one frame at a time (or any ammount of time for that matter)
+
 ***
