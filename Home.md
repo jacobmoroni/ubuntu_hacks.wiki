@@ -3,3 +3,4 @@
 - [Callback Functions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Component-Callback-Functions)
 - [Ubuntu 18.04 Install Instructions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Ubuntu-18.04-Install-Instructions)
 - [Ubuntu 20.04 Install Instructions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Ubuntu-20.04-installation)
+- [Ubuntu 22.04 Install Instructions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Ubuntu-22.04-installation)
