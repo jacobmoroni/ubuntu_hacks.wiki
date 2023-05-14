@@ -112,6 +112,10 @@ I use some programs that use config files that I have set up in my [ubuntu_hacks
 ```
 sudo apt install zsh terminator guake tmux -y
 ```
+other programs that I tend to use pretty often
+```
+sudo apt install vlc kdenlive inkscape gimp ffmpeg git-lfs gnome-screenshot shotwell
+```
 
 ### VIM
 * install and setup vim with `./setupvim.sh` in repo
@@ -239,5 +243,7 @@ VPN (NetExtender): search netextender in Employee Technical Guide and follow ins
 
 ## ROS Stuff
 needed to downgrade setuptools for ros2. it was causing colcon build errors that were preventing the executables from working
-
-`pip install setuptools==58.2.0`
+`sudo apt install python3 pip`  
+`pip install setuptools==58.2.0`  
+`sudo apt install ros-humble-image-view`
+`sudo apt install python3-colcon-common-extensions`  
