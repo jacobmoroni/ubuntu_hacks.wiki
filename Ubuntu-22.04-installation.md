@@ -1,16 +1,18 @@
-# Ubuntu 22.04 Install Notes
+# Ubuntu 22.04 Install Notes (Specifically on my XPS 9520)
 ***
 This is the way I set up my ubuntu 22.04 Install last time I did it. In this order
+for a dell, push <kbd>F12</kbd> during boot to allow booting to bootable drive
 ***
-## BIOS Setup (This was already done because it was not a new computer)
+## BIOS Setup
  Do this before installing ubuntu. Or at least before anything else
+* I needed to turn off hard drive encryption in windows in order to enable secure boot
 * disable secure boot in BIOS
 * also in bios it may be necessary to disable hybrid graphics. I currently have hybrid graphics disabled too, but I think with nvidia-prime you can leave this on
 and actually switch between the nvidia gpu and the integrated intel gpu(much better battery life)
 ***
 
 ## Update and Upgrade everything
-Do this befor you start trying to figure anything else out becasue a lot of things wont be set up right yet
+Do this before you start trying to figure anything else out because a lot of things wont be set up right yet
 ```shell
 sudo apt update
 ```
@@ -23,6 +25,7 @@ sudo reboot now
 ***
 
 ## Set up NVIDIA Drivers
+On this computer, for some reason, the nvidia drivers were actually installed during the ubuntu install. That was pretty nice
 * you can do this from command line by adding a repo and then apt installing the drivers from there. 
 
 * But it is a little more fool-proof to just go to 
@@ -43,15 +46,20 @@ sudo apt-get -o Dpkg::Options::="--force-overwrite" install --fix-broken
 * also if you get to making the sample cuda stuff and you get an error that says something about "missing nvscibuf.h" there is actually a missing file or something in cuda 10.2 so on the nvidia forum they said they are researching, but for now to just use `make -k` (to keep going after the error and build the other stuff)
 ***
 
-## Install Chrome
+## Install Brave (trying it out. We'll see if it sticks)
 ```shell
-wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-```
-```
-sudo dpkg -i google-chrome-stable_current_amd64.deb
-```
-```
-rm google-chrome-stable_current_amd64.deb
+sudo apt install curl
+
+sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
+
+echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main"|sudo tee /etc/apt/sources.list.d/brave-browser-release.list
+
+# this line is not from their official instructions. But this fixes the broken install
+echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg arch=amd64] https://brave-browser-apt-release.s3.brave.com/ stable main"|sudo tee /etc/apt/sources.list.d/brave-browser-release.list
+
+sudo apt update
+
+sudo apt install brave-browser
 ```
 ***
 
