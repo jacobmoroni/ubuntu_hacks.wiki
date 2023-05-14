@@ -142,7 +142,11 @@ chsh -s /bin/zsh $USER
 ### guake
 copy guake.desktop into autostart with  
 ```
-cp /usr/share/applications/guake.desktop ~/.config/autostart/
+cp autostart/guake.desktop ~/.config/autostart/
+```
+setup guake preferences with (guake.dconf stored in ubuntu hacks)
+```  
+guake --restore-preferences guake.dconf
 ```
 ***
 
