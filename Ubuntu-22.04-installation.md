@@ -61,6 +61,7 @@ sudo apt update
 
 sudo apt install brave-browser
 ```
+This is also a good time to install the bitwarden extension and setup the brave sync to get that up and running
 ***
 
 ## Install Some Helpful Packages
@@ -82,14 +83,9 @@ ssh-keygen -t rsa -b 4096 -C "email@example.com"
 * add the ssh keys at gitlab/github click on profile then settings then ssh-keys then add ssh key and copy it into there
 ***
 
-## Install ROS and other dependencies
-This is good to do next because it will install a lot of other dependencies that you will need
-
-* clone [dronehunter-dev](https://gitlab.com/fortem/dronehunter/dronehunter-dev)
-* submodule update: `git submodule update --init --recursive`
-* run `dronehunter-dev/anansi_ros/src/anansi_updater/scripts/update_dependencies_deep.sh`
-
-This will install ROS and python and pip install a lot of python packages as well
+## Install ROS2 
+I just followed the directions from the ROS2 website
+[Install ROS2 Humble](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)
 ***
 
 ## Gnome Extensions
