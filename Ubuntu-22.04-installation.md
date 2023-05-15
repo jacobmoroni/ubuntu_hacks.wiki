@@ -74,6 +74,9 @@ sudo apt install htop vim vim-gtk curl git ssh git-gui usb-creator-gtk baobab av
 - freeglut3-dev is what enables the visuals in the anansi_ros tests with GLUT
 
 ***
+## Set up git 
+`git config --global user.email "jacobmoroniolson@gmail.com"`  
+`git config --global user.name "Jacob Olson"`  
 
 ## Set up SSH stuff
 * this will create a public ssh key at `~/.ssh/id_rsa.pub`
@@ -140,14 +143,18 @@ chsh -s /bin/zsh $USER
 ### terminator
 * follow README instructions to set up terminator
 ### guake
-copy guake.desktop into autostart with  
-```
-cp autostart/guake.desktop ~/.config/autostart/
-```
+to get guake to work this time, I needed to add it into the "startup applications list" 
+(press windows key and start searching for "startup applications")
+``
+Select startup applications then add one named "guake" and command is `guake`
+
+NOTE: There is another place to do startup applications in gnome-tweaks. So dont do both
+
 setup guake preferences with (guake.dconf stored in ubuntu hacks)
 ```  
-guake --restore-preferences guake.dconf
+guake --restore-preferences guake_prefs
 ```
+to create a new guake.dconf: `guake --save-preferences ~/Downloads/guake_prefs`
 ***
 
 <!-- ## Set Up DroneHunter Repos
@@ -231,11 +238,12 @@ sudo apt install code
 Then I set up VSCODE to work pretty well last time and I used settings sync with the github login
 ***
 
-## PIP packages that I use
+## PIP and iPython setup  
 ```
-pip install ipython pyqtgraph --user
+pip install ipython pyqtgraph
 ```
-also use the install script in the `dronehunter_analysis_tools` repo for those to all work
+for some reason ipython didnt create an endpoint so i created an alias for `python -m IPython`  
+then copy `ipython_config.py` into `~/.ipython/profile_default` to automatically import numpy and matplotlib into ipython  
 ***
 
 ## Sophos and VPN
@@ -247,7 +255,9 @@ VPN (NetExtender): search netextender in Employee Technical Guide and follow ins
 
 ## ROS Stuff
 needed to downgrade setuptools for ros2. it was causing colcon build errors that were preventing the executables from working
-`sudo apt install python3 pip`  
 `pip install setuptools==58.2.0`  
-`sudo apt install ros-humble-image-view`
+`sudo apt install ros-humble-image-view`  
 `sudo apt install python3-colcon-common-extensions`  
+
+### Disable caps lock
+follow instructions for this in [Helpful-ubuntu-tips](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Helpful-Ubuntu-Tips)
