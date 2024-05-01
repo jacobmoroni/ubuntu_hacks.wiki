@@ -201,8 +201,9 @@ I have assigned it to `ctrl-super-m` on my computer.
 
       * then after boot-repair opens, click `Recommended Repair` and hopefully that will just work.
         * when I ran it it was complaining that there was not ESP partition. But really there was. It was just hidden. to fix it i ran `gparted` right clicked on the EFI partition and then clicked manage flags. then unchecked the `hidden` flag and closed gparted. Then when I ran it again it fixed my issue.
-***
 
+ - [Mounting hard drives](https://www.wikihow.com/Linux-How-to-Mount-Drive#:~:text=Use%20mount%20to%20mount%20the,%2Fsdc1%20%2Fmedia%2Fmyflashdrive%20.)
+***
 # ROS Stuff
 
 * View an image streaming in ROS: `rosrun image_view image_view image:=<topic>` or `rqt_image_view` then select the topic in the gui
