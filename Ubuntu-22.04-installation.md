@@ -66,7 +66,7 @@ This is also a good time to install the bitwarden extension and setup the brave 
 
 ## Install Some Helpful Packages
 ```shell
-sudo apt install htop vim vim-gtk curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils freeglut3-dev
+sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils freeglut3-dev
 ```
 - the usb-creator-gtk (called startup disk creator) is good for making bootable drives
 - baobab (called disk usage analyzer)
@@ -106,7 +106,7 @@ sudo apt install gnome-tweaks chrome-gnome-shell gnome-shell-extensions
 ```
 sudo apt install gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0 gnome-system-monitor
 ```
-* I Installed openweather, TopHat, system-monitor-next, gTile, muti monitors add-on, sound input & output device chooser
+* I Installed Desktop Icons NG, Frippery move clock, openweather, TopHat, system-monitor-next, gTile, ubuntu dock, ubuntu appindicators, sound input & output device chooser
 ***
 
 ## Addidtional Programs
