@@ -66,7 +66,7 @@ This is also a good time to install the bitwarden extension and setup the brave 
 
 ## Install Some Helpful Packages
 ```shell
-sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils freeglut3-dev
+sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3
 ```
 - the usb-creator-gtk (called startup disk creator) is good for making bootable drives
 - baobab (called disk usage analyzer)
