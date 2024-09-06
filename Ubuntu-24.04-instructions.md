@@ -29,3 +29,5 @@ Below is a snippet of the code to show what it looks like afterwards
         <END> = 96;
         <PGDN> = 117;
 ```
+
+NOTE: I realized that this kind of screws up external keyboards. In my testing it looks like <kbd>F11</kbd> and <kbd>F12</kbd> are still mapped to <kbd>home</kbd> and <kbd>end</kbd>. But the home and end keys on that one do work. I just couldnt figure out how to do F11 or F12. Which I dont use very much anyways so I will leave it like this for now but there is a caveat
