@@ -259,5 +259,14 @@ needed to downgrade setuptools for ros2. it was causing colcon build errors that
 `sudo apt install ros-humble-image-view`  
 `sudo apt install python3-colcon-common-extensions`  
 
+## AppImage Stuff
+This seems to do what I want with appimages 
+```
+sudo add-apt-repository ppa:appimagelauncher-team/stable
+sudo apt-get update
+sudo apt-get install appimagelauncher
+```
+This will default to move all appimages to ~/Applications it will automatically set up desktop stuff for it so the applications menu can find it. It has a [wiki](https://github.com/TheAssassin/AppImageLauncher/wiki/Idea) that is sort of confusing but probably good to know about. By default, this will prompt and set it up the first time it is run
+
 ### Disable caps lock
 follow instructions for this in [Helpful-ubuntu-tips](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Helpful-Ubuntu-Tips)
