@@ -17,12 +17,92 @@ sudo apt-get install -y boot-repair && boot-repair
 ```
 
 ## Brave
-`sudo apt install curl`
+`sudo apt install curl xclip`
 
 Install Brave browser
 
 `curl -fsS https://dl.brave.com/install.sh | sh`
 
-Sync brave with work profile (you will need to pull the sync code from the other partition first)
-settings->sync->I have a Sync Code
-enter the code
+- Sync brave with work profile (you will need to pull the sync code from the other partition first)
+ - settings->sync->I have a Sync Code
+ - enter the code
+- Set brave as default browser (system settings->default applications)
+
+
+## Helpful apt tools
+`sudo apt install htop vim vim-gtk curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip`
+- the usb-creator-gtk (called startup disk creator) is good for making bootable drives
+- baobab (called disk usage analyzer)
+- the avahi stuff is nice to find hostnames and stuff on a network
+
+## Other apt installs that I use all the time
+`sudo apt install vlc kdenlive inkscape gimp ffmpeg git-lfs shotwell`
+- vlc -- Video playback
+- kdenlive -- movie editor
+- Inkstape -- Adobe Illustrator but free
+- Gimp -- Photoshop but free
+- ffmpeg -- video clipping (also ffplay is the smoothest video playback)
+- git-lfs -- handles large git files
+- shotwell -- image cropping
+
+## Set up git
+`git config --global user.email "jacobmoroniolson@gmail.com"`
+`git config --global user.name "Jacob Olson"`
+
+## Create SSH keys
+`ssh-keygen -t rsa -b 4096 -C "jacobmoroniolson@gmail.com"`
+this generates a key in the .ssh folder
+add this key to gitlab and github
+
+## Clone this repo now to get config files
+
+## UI tools (back bone of my workflow)
+`sudo apt install tmux terminator guake zsh`
+### Terminator and Guake (Best terminals in the game)
+follow instructions on the main wiki terminator and guake
+### TMUX (really great terminal muxer)
+follow wiki instructions
+### oh my zsh (because you arent alive unless you are doing zshell
+ - run the following line to install oh-my-zsh
+`sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
+ - copy the .zshrc file into the home directory
+
+ - then run to change shells to z shell
+
+`chsh -s /bin/zsh $USER`
+ - you will need to log out for this to take effect
+ - also don't forget to change the ros sourced stuff from devel/setup.bash to devel/setup.zsh
+ - I have some modified changes to the zsh theme that I use to show some extra info. to get that. `cd .oh-my-zsh` then I do the following:
+    - `git remote add github git@github.com:jacobmoroni/ohmyzsh.git` (Adds my repo as an alternative remote called github)
+    - `git checkout github/add-stash-info` (checks out the latest hash of my branch)
+    - `git switch -c add-stash-info` (creates a new local branch for this)
+    - then to push it up, I just do a `git push --mirror github` this allows me to pull in the latest oh-my-zsh changes when I want. There is probably a better way to do this, but this is how I am doing it so far
+ - Apply my settings by copying the `.zshrc` config from the dotfiles in ubuntu-hacks to the home directory
+### Vim
+cmake is required for for the setupvim script I just apt installed it with `sudo apt install cmake` well see how that goes
+
+install and setup vim with `./setupvim.sh` in repo
+
+## Gnome extensions
+These are the gnome extensions that I like to use
+ 
+`sudo apt install gnome-tweaks chrome-gnome-shell gnome-shell-extensions`
+- then add the gnome extension to chrome [here](https://extensions.gnome.org/)
+- for a lot of the computer monitor stuff, you will need these
+
+`sudo apt install gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0 gnome-system-monitor`
+- youll need a restart after insalling these
+- These are the extensions that I have set up right now
+  - `TopHat` - Computer monitor (Realtime core, memory, storage, network)
+               I edit this one to update more frequently. default is like 1 hz.
+               The file is `~/.local/share/gnome-shell/extensions/tophat@fflewddur.github.io/`
+  - `Frippery Move Clock` - Moves clock to the right for more room for extensions
+  - `OpenWeather` - Weather forecast and conditions
+  - `system-monitor-next` - Configurable computer status history
+
+
+
+
+## Install dronheunter-dev ws
+I think I have settled on using a projects directory. I used to do workspaces. But I think I am moving to projects
+`git clone git@gitlab.com:fortem/dronehunter/dronehunter-dev.git`
