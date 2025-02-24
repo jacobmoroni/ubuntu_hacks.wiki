@@ -127,3 +127,21 @@ I usually have apt installed these, but I am going to go for the [intellij toolb
 
 ![image](https://github.com/user-attachments/assets/a38f5572-911f-48d5-a81f-4db82f8c00b3)
 - then add it to favorites if you want to keep it on your bar
+***
+
+## Install VSCODE
+This adds the stable release to apt so it will install and update with apt
+```
+sudo apt-get install wget gpg
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
+sudo install -D -o root -g root -m 644 packages.microsoft.gpg /etc/apt/keyrings/packages.microsoft.gpg
+sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
+rm -f packages.microsoft.gpg
+
+sudo apt install apt-transport-https
+sudo apt update
+sudo apt install code
+```
+Then I set up VSCODE to work pretty well last time and I used settings sync with the github login
+***
+
