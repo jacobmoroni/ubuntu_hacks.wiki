@@ -155,8 +155,8 @@ then copy `ipython_config.py` into `~/.ipython/profile_default` to automatically
 This seems to do what I want with appimages 
 ```
 sudo add-apt-repository ppa:appimagelauncher-team/stable
-sudo apt-get update
-sudo apt-get install appimagelauncher
+sudo apt update
+sudo apt install appimagelauncher
 ```
 This will default to move all appimages to ~/Applications it will automatically set up desktop stuff for it so the applications menu can find it. It has a [wiki](https://github.com/TheAssassin/AppImageLauncher/wiki/Idea) that is sort of confusing but probably good to know about. By default, this will prompt and set it up the first time it is run
 
