@@ -78,6 +78,9 @@ follow wiki instructions
     - `git switch -c add-stash-info` (creates a new local branch for this)
     - then to push it up, I just do a `git push --mirror github` this allows me to pull in the latest oh-my-zsh changes when I want. There is probably a better way to do this, but this is how I am doing it so far
  - Apply my settings by copying the `.zshrc` config from the dotfiles in ubuntu-hacks to the home directory
+
+Zsh by default will error if an empty for loop is found. there are some of the aliases that can do this (bash just fails silently) to match that behavior we need to do `setopt no_nomatch` this will allow for those cases to fail silently
+***
 ### Vim
 cmake is required for for the setupvim script I just apt installed it with `sudo apt install cmake` well see how that goes
 
