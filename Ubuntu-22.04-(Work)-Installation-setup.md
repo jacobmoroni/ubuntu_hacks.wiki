@@ -121,7 +121,9 @@ I usually have apt installed these, but I am going to go for the [intellij toolb
 
 ## PWA Shortcuts. Looks like Brave updated how to install shortcuts for sites. Now the way to do it is 
 - go to the site, then in the search bar click this icon 
+
 ![image](https://github.com/user-attachments/assets/7be91ed3-7a6c-4052-a5e2-b8c347958ed0)
 - then click install
+
 ![image](https://github.com/user-attachments/assets/a38f5572-911f-48d5-a81f-4db82f8c00b3)
 - then add it to favorites if you want to keep it on your bar
