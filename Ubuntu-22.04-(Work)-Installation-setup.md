@@ -144,4 +144,21 @@ sudo apt install code
 ```
 Then I set up VSCODE to work pretty well last time and I used settings sync with the github login
 ***
+## PIP and iPython setup  
+```
+pip install ipython pyqtgraph
+```
+for some reason ipython didnt create an endpoint so i created an alias for `python -m IPython`  
+then copy `ipython_config.py` into `~/.ipython/profile_default` to automatically import numpy and matplotlib into ipython  
+***
+## AppImage Stuff
+This seems to do what I want with appimages 
+```
+sudo add-apt-repository ppa:appimagelauncher-team/stable
+sudo apt-get update
+sudo apt-get install appimagelauncher
+```
+This will default to move all appimages to ~/Applications it will automatically set up desktop stuff for it so the applications menu can find it. It has a [wiki](https://github.com/TheAssassin/AppImageLauncher/wiki/Idea) that is sort of confusing but probably good to know about. By default, this will prompt and set it up the first time it is run
 
+### Disable caps lock
+follow instructions for this in [Helpful-ubuntu-tips](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Helpful-Ubuntu-Tips)
