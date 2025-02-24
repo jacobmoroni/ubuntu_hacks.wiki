@@ -94,15 +94,27 @@ These are the gnome extensions that I like to use
 - youll need a restart after insalling these
 - These are the extensions that I have set up right now
   - `TopHat` - Computer monitor (Realtime core, memory, storage, network)
-               I edit this one to update more frequently. default is like 1 hz.
-               The file is `~/.local/share/gnome-shell/extensions/tophat@fflewddur.github.io/`
+    - I edit this one to update more frequently. default is like 1 hz.
+    - The file is `~/.local/share/gnome-shell/extensions/tophat@fflewddur.github.io/lib/config.js`
+    - edit the following  
+   ``` 
+   var UPDATE_INTERVAL_CPU = 100;
+   var UPDATE_INTERVAL_MEM = 1000;
+   var UPDATE_INTERVAL_NET = 1000;
+   var UPDATE_INTERVAL_DISK = 5000;
+   var UPDATE_INTERVAL_PROCLIST = 1000;
+   ```
+
   - `Frippery Move Clock` - Moves clock to the right for more room for extensions
   - `OpenWeather` - Weather forecast and conditions
   - `system-monitor-next` - Configurable computer status history
-
-
-
+  - `Sound Input & Output Device Chooser` -- Really nice sound configuration from the settings dropdown
 
 ## Install dronheunter-dev ws
 I think I have settled on using a projects directory. I used to do workspaces. But I think I am moving to projects
 `git clone git@gitlab.com:fortem/dronehunter/dronehunter-dev.git`
+`git submodule update --init --recursive`
+ - theoretically this one should just work with running `./scripts/setup.sh` so hopefully that works
+
+## Intellij products. 
+I usually have apt installed these, but I am going to go for the [intellij toolbox](https://www.jetbrains.com/help/clion/installation-guide.html#toolbox_linux) this time (may have more up-to-date updates and I think it manages itself) see other setup guides to do it the other way
