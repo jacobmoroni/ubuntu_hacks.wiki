@@ -165,3 +165,14 @@ This will default to move all appimages to ~/Applications it will automatically 
 
 ### Disable caps lock
 follow instructions for this in [Helpful-ubuntu-tips](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Helpful-Ubuntu-Tips)
+
+### zshell stuff
+ - the `,dh-extract-all` will fail without an extra line for zshell. This is because zshell errors when ls returns empty and bash doesnt. to fix this, you just need to add 
+```bash
+setopt nonomatch
+```
+ - ros2 autocomplete doesnt work in zshell by default adding the following lines to zshell fix it
+```bash
+eval "$(register-python-argcomplete3 ros2)"
+eval "$(register-python-argcomplete3 colcon)"
+```
