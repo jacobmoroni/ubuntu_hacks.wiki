@@ -30,7 +30,7 @@ Install Brave browser
 
 
 ## Helpful apt tools
-`sudo apt install htop vim vim-gtk curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip`
+`sudo apt install htop vim vim-gtk curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip gparted`
 - the usb-creator-gtk (called startup disk creator) is good for making bootable drives
 - baobab (called disk usage analyzer)
 - the avahi stuff is nice to find hostnames and stuff on a network
