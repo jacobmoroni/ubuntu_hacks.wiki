@@ -110,6 +110,8 @@ I have assigned it to `ctrl-super-m` on my computer.
 * to see the last time a file was modified `stat -c '%y' filename`
 
 * Disable caps lock and set to only turn it on by pressing both shift keys at once
+  - Option 1: just use gnome tweaks: `Gnome Tweaks -> Keyboard & Mouse -> Additional Layout Options -> Caps Lock Behaviour`
+  - Option 2: do it with dconf
   1. Install DCONF
     `sudo apt install dconf-tools`
   2. Disable caps lock and reenable it as pressing both shift keys at once:
