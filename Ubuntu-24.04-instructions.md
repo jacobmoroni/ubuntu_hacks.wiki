@@ -40,4 +40,5 @@ Wayland doenst allow global key bindings from programs so terminator doesnt work
 
 for guake: just make a keyboard shortcut with `guake -t`
 <img width="513" height="384" alt="image" src="https://github.com/user-attachments/assets/0adc8912-847a-4c16-ab33-d5c6d897d15c" />
+
 Then the other one is a gnome plugin `ddterm` then I just configure that to F1 in the settings and then have it auto launch TMUX for a terminator experience
