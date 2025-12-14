@@ -31,3 +31,12 @@ Below is a snippet of the code to show what it looks like afterwards
 ```
 
 NOTE: I realized that this kind of screws up external keyboards. In my testing it looks like <kbd>F11</kbd> and <kbd>F12</kbd> are still mapped to <kbd>home</kbd> and <kbd>end</kbd>. But the home and end keys on that one do work. I just couldnt figure out how to do F11 or F12. Which I dont use very much anyways so I will leave it like this for now but there is a caveat
+
+## Disable Terminal Beep
+gsettings set org.gnome.desktop.sound event-sounds false
+
+## Wayland
+Wayland doenst allow global key bindings from programs so terminator doesnt work in wayland. You can get guake to work and I found another one that works pretty well
+
+for guake: just make a keyboard shortcut with `guake -t`
+<img width="513" height="384" alt="image" src="https://github.com/user-attachments/assets/0adc8912-847a-4c16-ab33-d5c6d897d15c" />
