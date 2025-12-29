@@ -124,7 +124,8 @@ In preferences:
    - Toggle Terminal Window: <kbd>F1<\kbd>
    - Disable Increase Window Size and Decrease Window Size
 
-
+### ipython setup
+copy `ipython_config.py` from this repo into `~/.ipython/profile_default` to automatically import numpy and matplotlib into ipython
 ## VIM
 cmake is required for for the setupvim script I just apt installed it with 
 
@@ -132,6 +133,21 @@ cmake is required for for the setupvim script I just apt installed it with
 
 install and setup vim with `./setupvim.sh` in repo
 ***
+
+# Install VSCode
+```
+sudo apt-get install wget gpg
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
+sudo install -D -o root -g root -m 644 packages.microsoft.gpg /etc/apt/keyrings/packages.microsoft.gpg
+sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
+rm -f packages.microsoft.gpg
+
+sudo apt install apt-transport-https
+sudo apt update
+sudo apt install code
+```
+
+
 
 # DroneHunter Dev
 ***
@@ -141,6 +157,7 @@ git submodule synce --recursive
 git submodule update --init --recursive
 ./scripts/update.sh
 ./scripts/setup.sh
+./scripts/build.sh
 ```
 
 
@@ -152,6 +169,7 @@ git submodule update --init --recursive
  - Tray Icon Size -- 34
  - for some reason on U24 the terminal text is huge So i just set that to monospace 11
  - Set time to use AM/PM (System -> Date and Time)
+ - turn off terminal beeping (in terminal settings)
 
 
 
