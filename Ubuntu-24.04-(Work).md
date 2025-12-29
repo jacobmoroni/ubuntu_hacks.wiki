@@ -147,6 +147,11 @@ sudo apt update
 sudo apt install code
 ```
 
+#JAVA
+sudo apt install openjdk-17-jdk openjdk-17-jre
+add these lines to you .bashrc or .zshrc
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH=$PATH:$JAVA_HOME/bin
 
 
 # DroneHunter Dev
