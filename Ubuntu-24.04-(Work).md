@@ -31,14 +31,14 @@ Then set up bitwarden for all of the password stuff
 
 # Apt installs
 ***
-`sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip gparted`
+`sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip gparted, exfat-utils exfat-fuse nmap`
 
 the usb-creator-gtk (called startup disk creator) is good for making bootable drives
 baobab (called disk usage analyzer)
 the avahi stuff is nice to find hostnames and stuff on a network
 
 ## Other tools
-`sudo apt install vlc kdenlive inkscape gimp ffmpeg git-lfs shotwell mpv`
+`sudo apt install vlc kdenlive inkscape gimp ffmpeg git-lfs shotwell mpv libreoffice`
 
 vlc -- Video playback
 kdenlive -- movie editor
@@ -53,6 +53,11 @@ mpv -- really good video player
 ***
 ## Git Config
 `git config --global user.email "jacobmoroniolson@gmail.com" && git config --global user.name "Jacob Olson"`
+
+`git config --global credential.helper "cache --timeout=3600"`
+
+This sets a timeout so you only have to log into gitlab/github once per hour when using https
+
 ## SSH Keys
 `ssh-keygen -t rsa -b 4096 -C "jacobmoroniolson@gmail.com"`
 
@@ -70,8 +75,83 @@ Start with the installs to enable gnome extensions
 Then these are some prerequisites for the the plugins i use
 `sudo apt install gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0 gnome-system-monitor`
 
+- restart after insalling these
+- These are the extensions that I have set up right now
+  - `TopHat` - Computer monitor (Realtime core, memory, storage, network)
+    - I edit this one to update more frequently. default is like 1 hz.
+    - The file is `~/.local/share/gnome-shell/extensions/tophat@fflewddur.github.io/
+    - TODO: Need to figure out how speed it up for new version
+
+
+  - `Frippery Move Clock` - Moves clock to the right for more room for extensions
+  - `OpenWeather` - Weather forecast and conditions
+  - `system-monitor-next` - Configurable computer status history
+  - `ddterm` - auto hide terminal compatible with wayland (replacing terminator for me)
+    - I configure this to launch with F1 and to launch tmux 4 terminals
+
+
 ## Workflow tools
 `sudo apt install tmux guake zsh`
+### tmux - Terminal multiplexer. Copy .tmux.conf from dotfiles to home directory
+### guake - awesome show-hide terminal. run `guake --restore-preferences guake_prefs` (guake_prefs is a file in the ubuntu hacks repo)
+### oh my zsh (because you arent alive unless you are doing zshell
+ - run the following line to install oh-my-zsh
+`sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
+ - copy the .zshrc file into the home directory
+
+ - then run to change shells to z shell
+
+`chsh -s /bin/zsh $USER`
+ - you will need to log out for this to take effect
+ - also don't forget to change the ros sourced stuff from devel/setup.bash to devel/setup.zsh
+ - I have some modified changes to the zsh theme that I use to show some extra info. to get that. `cd .oh-my-zsh` then I do the following:
+    - `git remote add github git@github.com:jacobmoroni/ohmyzsh.git` (Adds my repo as an alternative remote called github)
+    - `git checkout github/add-stash-info` (checks out the latest hash of my branch)
+    - `git switch -c add-stash-info` (creates a new local branch for this)
+    - then to push it up, I just do a `git push --mirror github` this allows me to pull in the latest oh-my-zsh changes when I want. There is probably a better way to do this, but this is how I am doing it so far
+ - Apply my settings by copying the `.zshrc` config from the dotfiles in ubuntu-hacks to the home directory
+
+Zsh by default will error if an empty for loop is found. there are some of the aliases that can do this (bash just fails silently) to match that behavior we need to do `setopt no_nomatch` this will allow for those cases to fail silently
+
+### ddterm configuration
+I am using this to configure like terminator (doesnt work with wayland)
+
+To do this I am also just leaning into tmux.
+In preferences: 
+ - Turn off animation
+ - Command -> Custom Command: `tmux new-session -s 'tmux' \; split-window -h \; split-window -v \; select-pane -t 1 \; split-window -v`
+ - Keyboard Shortcuts: 
+   - Toggle Terminal Window: <kbd>F1<\kbd>
+   - Disable Increase Window Size and Decrease Window Size
+
+
+## VIM
+cmake is required for for the setupvim script I just apt installed it with 
+
+`sudo apt install cmake`
+
+install and setup vim with `./setupvim.sh` in repo
+***
+
+# DroneHunter Dev
+***
+```
+git clone git@gitlab.com:fortem/dronehunter/dronehunter-dev.git
+git submodule synce --recursive
+git submodule update --init --recursive
+./scripts/update.sh
+./scripts/setup.sh
+```
+
+
+
+# System Settings
+***
+ - Dark Mode
+ - Icon Size -- Small
+ - Tray Icon Size -- 34
+ - for some reason on U24 the terminal text is huge So i just set that to monospace 11
+ - Set time to use AM/PM (System -> Date and Time)
 
 
 
