@@ -1,11 +1,15 @@
 # Initial Setup
-***
+Just get everything up to date first
 ```
 sudo apt update && sudo apt upgrade -y
 ```
 
-# Boot Repair
+Then setup nvidia drivers
+in `Software & Updates` -> `Additional Drivers` Select an NVIDIA driver then click <kbd>Apply Changes<\kbd> 
+When I did this 580 was available but was giving me some issues with the monitors so I switched to 570 and it is working
 ***
+
+# Boot Repair
 Sometimes after installing a new partition, the boot options get messed up in the grub. This will install and run boot-repair, just run recommended will work in most cases and repair the grub for the boot so that all of the options show up correctly
 ```
 sudo apt install software-properties-common; \
@@ -14,13 +18,14 @@ sudo add-apt-repository -y ppa:yannubuntu/boot-repair; \
 sudo apt-get update; \
 sudo apt-get install -y boot-repair && boot-repair
 ```
-# Brave
 ***
-`sudo apt install curl`
 
-Install Brave browser
+# Brave
+Brave browser is needed for a lot of the next steps so get this installed next
 
-`curl -fsS https://dl.brave.com/install.sh | sh`
+```
+sudo apt install curl && curl -fsS https://dl.brave.com/install.sh | sh
+```
 
 Sync brave with work profile (you will need to pull the sync code from the other partition first)
 settings->sync->I have a Sync Code
@@ -28,29 +33,77 @@ enter the code
 Set brave as default browser (system settings->default applications)
 
 Then set up bitwarden for all of the password stuff
-
-# Apt installs
 ***
-`sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip gparted, exfat-utils exfat-fuse nmap pulseaudio tree`
 
-the usb-creator-gtk (called startup disk creator) is good for making bootable drives
-baobab (called disk usage analyzer)
-the avahi stuff is nice to find hostnames and stuff on a network
+# Apt Installs
 
-## Other tools
-`sudo apt install vlc kdenlive inkscape gimp ffmpeg git-lfs shotwell mpv libreoffice`
+## Generic installs
 
-vlc -- Video playback
-kdenlive -- movie editor
-Inkstape -- Adobe Illustrator but free
-Gimp -- Photoshop but free
-ffmpeg -- video clipping (also ffplay is the smoothest video playback)
-git-lfs -- handles large git files
-shotwell -- image cropping
-mpv -- really good video player
+```
+sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip gparted exfat-fuse nmap pulseaudio tree vlc kdenlive gimp ffmpeg git-lfs shotwell mpv libreoffice texlive-full texstudio gnome-tweaks chrome-gnome-shell gnome-shell-extensions gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0 gnome-system-monitor tmux guake zsh openjdk-11-jdk openjdk-11-jre -y
+```
 
-# Git Configuring
-***
+- `htop` -- shows system usage in terminal
+- `vim` -- duh
+- `vim-gtk3` -- this is what allows system clipboard to work within vim
+- `curl` -- download stuff off the internet
+- `ssh` -- to ssh
+- `git-gui` -- pretty useful for the bigger commits to track what is getting pushed
+- `usb-creator-gtk` -- (called startup disk creator) is good for making bootable drives
+- `baobab` -- (called disk usage analyzer) useful for visualising storage usage
+- `avahi-daemon` and `avahi-utils` -- nice to find hostnames and stuff on a network
+- `ipython3` -- ipython
+- `python3-pip` -- pip
+- `gparted` -- for managing partitions with a ui
+- `exfat-utils` `exfat-fuse` -- allow loading exfat formatted drives
+- `nmap` -- used for finding ip addresses on your network
+- `pulseaudio` -- audio tools. I use this for some notification sounds
+- `tree` -- shows directory structure
+- `git-lfs` -- handles large git files
+- `vlc` -- Video playback
+- `kdenlive` -- movie editor
+- `gimp` -- Photoshop but free
+- `ffmpeg` -- video clipping (also ffplay is the smoothest video playback)
+- `shotwell` -- image cropping
+- `mpv` -- really good video player
+- `texlive-full` -- latex
+- `texstudio` -- ide for latex. kinda clunky but works really well
+- `gnome-tweaks` -- additional setting for gnome
+- `chrome-gnome-shell` -- setup for gnome extentions in browser
+- `gnome-shell-extensions` -- used for gnome extensions
+- `gir1.2-gtop-2.0` `gir1.2-nm-1.0` `gir1.2-clutter-1.0` `gnome-system-monitor` -- requirements for gnome extenstions that I use
+- `tmux` -- terminal multiplexer (makes anything work like terminator)
+- `guake` -- drop down terminal starts on boot
+- `zsh` -- zshell >> bash
+- `openjdk-11-jdk` `openjdk-11-jre` -- Java
+
+Then restart the computer here.
+
+## Installs that require more setup
+### inkscape/TexText
+Inkscape is the open source adobe illustrator. This is available directly through apt, but this gets the latest version to allow for TexText integration
+```
+sudo add-apt-repository ppa:inkscape.dev/stable
+sudo apt update
+sudo apt install inkscape
+```
+
+### VSCode
+This installs vscode from apt
+```
+sudo apt-get install wget gpg
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
+sudo install -D -o root -g root -m 644 packages.microsoft.gpg /etc/apt/keyrings/packages.microsoft.gpg
+sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
+rm -f packages.microsoft.gpg
+
+sudo apt install apt-transport-https
+sudo apt update
+sudo apt install code
+```
+
+# Environment Configuring
+
 ## Git Config
 `git config --global user.email "jacobmoroniolson@gmail.com" && git config --global user.name "Jacob Olson"`
 
@@ -65,35 +118,25 @@ Then add this new key into [gitlab](https://gitlab.com/-/user_settings/ssh_keys)
 
 Then clone this project to be able to use the config files in it
 
-# UI Tools
-***
 ## Gnome Plugnins
-Start with the installs to enable gnome extensions
+Make sure the gnome browser extension is installed then these are the gnome extenstions that I currently use
+- `TopHat` - Computer monitor (Realtime core, memory, storage, network)
+  - I edit this one to update more frequently. default is like 1 hz.
+  - The file is `~/.local/share/gnome-shell/extensions/tophat@fflewddur.github.io/vitals.js
+    - Then edit line 11 `SummaryIntervalDefault`. I set it to 0.5 and then did the "Fast" update rate 
+- `Frippery Move Clock` - Moves clock to the right for more room for extensions
+- `OpenWeather` - Weather forecast and conditions
+- `system-monitor-next` - Configurable computer status history
+- `ddterm` - auto hide terminal compatible with wayland (replacing terminator for me)
+  - I configure this to launch with F1 and to launch tmux 4 terminals
+- `caffeine` - This is a quick button click to prevent computer from sleeping
+- `LAN IP Address` - This shows my ip address in the top bar
 
-`sudo apt install gnome-tweaks chrome-gnome-shell gnome-shell-extensions`
-
-Then these are some prerequisites for the the plugins i use
-`sudo apt install gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0 gnome-system-monitor`
-
-- restart after insalling these
-- These are the extensions that I have set up right now
-  - `TopHat` - Computer monitor (Realtime core, memory, storage, network)
-    - I edit this one to update more frequently. default is like 1 hz.
-    - The file is `~/.local/share/gnome-shell/extensions/tophat@fflewddur.github.io/vitals.js
-      - Then edit line 11 `SummaryIntervalDefault`. I set it to 0.5 and then did the "Fast" update rate 
-  - `Frippery Move Clock` - Moves clock to the right for more room for extensions
-  - `OpenWeather` - Weather forecast and conditions
-  - `system-monitor-next` - Configurable computer status history
-  - `ddterm` - auto hide terminal compatible with wayland (replacing terminator for me)
-    - I configure this to launch with F1 and to launch tmux 4 terminals
-  - `caffeine` - This is a quick button click to prevent computer from sleeping
-  - `LAN IP Address` - This shows my ip address in the top bar
-
-## Workflow tools
-`sudo apt install tmux guake zsh`
-### tmux - Terminal multiplexer. Copy .tmux.conf from dotfiles to home directory
-### guake - awesome show-hide terminal. run `guake --restore-preferences guake_prefs` (guake_prefs is a file in the ubuntu hacks repo)
-### oh my zsh (because you arent alive unless you are doing zshell
+## tmux
+Copy .tmux.conf from dotfiles to home directory
+## guake 
+run `guake --restore-preferences guake_prefs` (guake_prefs is a file in the ubuntu hacks repo)
+## oh my zsh
  - run the following line to install oh-my-zsh
 `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
  - copy the .zshrc file into the home directory
@@ -111,7 +154,16 @@ Then these are some prerequisites for the the plugins i use
 
 Zsh by default will error if an empty for loop is found. there are some of the aliases that can do this (bash just fails silently) to match that behavior we need to do `setopt no_nomatch` this will allow for those cases to fail silently
 
-### ddterm configuration
+## zshrc
+I had a lot of times that I get my .zshrc and .aliases files out of sync. So what I did this time is just write my .zshrc to directly source the stuff in ubuntu hacks (assuming it is in ~/projects/ubuntu_hacks) then Instead of copying that file into the home directory, I just made a symlink to it in the home directory
+
+`ln -s ~/projects/ubuntu_hacks/dotfiles/.zshrc ~/.zshrc`
+
+I think having one for the .aliases file will be helpful too
+
+`ln -s ~/projects/ubuntu_hacks/dotfiles/.aliases ~/.aliases`
+
+## ddterm
 I am using this to configure like terminator (doesnt work with wayland)
 
 To do this I am also just leaning into tmux.
@@ -122,33 +174,17 @@ In preferences:
    - Toggle Terminal Window: <kbd>F1<\kbd>
    - Disable Increase Window Size and Decrease Window Size
 
-### ipython setup
+## ipython setup
 copy `ipython_config.py` from this repo into `~/.ipython/profile_default` to automatically import numpy and matplotlib into ipython
 
-### VIM
+## vim
 cmake is required for for the setupvim script I just apt installed it with 
 
 `sudo apt install cmake`
 
 install and setup vim with `./setupvim.sh` in repo
-***
 
-# Install VSCode
-```
-sudo apt-get install wget gpg
-wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
-sudo install -D -o root -g root -m 644 packages.microsoft.gpg /etc/apt/keyrings/packages.microsoft.gpg
-sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
-rm -f packages.microsoft.gpg
-
-sudo apt install apt-transport-https
-sudo apt update
-sudo apt install code
-```
-
-# JAVA
-`sudo apt install openjdk-11-jdk openjdk-11-jre`
-
+## Java
 add these lines to you .bashrc or .zshrc
 
 ```
@@ -156,8 +192,17 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 export PATH=$PATH:$JAVA_HOME/bin
 ```
 
-# DroneHunter Dev
+## Mounting Stroage drive
+in `/etc/fstab` add this line to the end 
+```
+/dev/nvme1n1p1 /mnt/storage ext4 defaults  0  0
+```
+NOTE: This will mount drive /dev/nvme1n1p1 to /mnt/storage permanently. So make sure that drive is configured to the one that you want for it 
+
+then add a symlink `ln -s /mnt/storage ~/Logs`
 ***
+
+# DroneHunter Dev
 ```
 git clone git@gitlab.com:fortem/dronehunter/dronehunter-dev.git
 git submodule synce --recursive
@@ -165,22 +210,6 @@ git submodule update --init --recursive
 ./scripts/update.sh
 ./scripts/setup.sh
 ./scripts/build.sh
-```
-
-# IntelliJ Products
-***
-Just using the [intellij toolbox](https://www.jetbrains.com/help/clion/installation-guide.html#toolbox_linux) has proven to be the most stable way to do this
-
-Then follow this [guide](https://fortemtech.atlassian.net/wiki/spaces/DS/pages/729972775/DroneHunter+CLion+Guide) for setting up the projects with CLion
-
-I had to set up clion a bit different to get this to work. 
-CMAKE OPTIONS:
-```
--DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=1 -DENABLE_COVERAGE=1 -DPython3_EXECUTABLE=/usr/bin/python3
-```
-ENVIRONMENT
-```
-AMENT_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install:/opt/ros/jazzy;CMAKE_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install:/opt/ros/jazzy;PYTHONPATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages
 ```
 
 # PWA Shortcuts. 
@@ -197,15 +226,30 @@ Looks like Brave updated how to install shortcuts for sites. Now the way to do i
 I do this for Teams and Outlook
 ***
 
-# Mounting Stroage drive
-in `/etc/fstab` add this line to the end `/dev/nvme1n1p1 /mnt/storage ext4 defaults  0  0`
-then add a symlink `ln -s /mnt/storage ~/Logs`
-
 # Other Software
- - TexStudio - Editor for latex. pretty good `sudo apt install texlive-full texstudio`
- - [TexText](https://textext.github.io/textext/install/linux.html) Plugin for inkscape. This is used for creating latex text in figures. Just follow the instructions there
- - [Mono/Mission Planner](https://ardupilot.org/planner/docs/mission-planner-installation.html)
- - [Tracker](https://opensourcephysics.github.io/tracker-website/) Physics tracker software (use for net modeling)
+## IntelliJ Products
+***
+Just using the [intellij toolbox](https://www.jetbrains.com/help/clion/installation-guide.html#toolbox_linux) has proven to be the most stable way to do this
+
+Then follow this [guide](https://fortemtech.atlassian.net/wiki/spaces/DS/pages/729972775/DroneHunter+CLion+Guide) for setting up the projects with CLion
+
+I had to set up clion a bit different to get this to work. 
+CMAKE OPTIONS:
+```
+-DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=1 -DENABLE_COVERAGE=1 -DPython3_EXECUTABLE=/usr/bin/python3
+```
+ENVIRONMENT
+```
+AMENT_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install:/opt/ros/jazzy;CMAKE_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install:/opt/ros/jazzy;PYTHONPATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages
+```
+## TexText
+[Instructions](https://textext.github.io/textext/install/linux.html) Plugin for inkscape. This is used for creating latex text in figures. Just follow the instructions there
+
+## Mono/Mission Planner
+ [Instructions](https://ardupilot.org/planner/docs/mission-planner-installation.html)
+
+## Tracker
+ [Instructions](https://opensourcephysics.github.io/tracker-website/) Physics tracker software (use for net modeling)
 
 # System Settings
 ***
@@ -214,7 +258,7 @@ then add a symlink `ln -s /mnt/storage ~/Logs`
  - Tray Icon Size -- 34
  - for some reason on U24 the terminal text is huge So i just set that to monospace 11
  - Set time to use AM/PM (System -> Date and Time)
- - turn off terminal beeping (in terminal settings)
+ - turn off terminal beeping `gsettings set org.gnome.desktop.sound event-sounds false`
  - disable caps lock (using gnome-tweaks) Keyboard->Caps Lock Behavior : Make Caps Lock an additional Ctrl
 
 
