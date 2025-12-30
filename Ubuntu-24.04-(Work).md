@@ -124,7 +124,8 @@ In preferences:
 
 ### ipython setup
 copy `ipython_config.py` from this repo into `~/.ipython/profile_default` to automatically import numpy and matplotlib into ipython
-## VIM
+
+### VIM
 cmake is required for for the setupvim script I just apt installed it with 
 
 `sudo apt install cmake`
@@ -146,11 +147,14 @@ sudo apt install code
 ```
 
 # JAVA
-sudo apt install openjdk-11-jdk openjdk-11-jre
+`sudo apt install openjdk-11-jdk openjdk-11-jre`
+
 add these lines to you .bashrc or .zshrc
+
+```
 export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 export PATH=$PATH:$JAVA_HOME/bin
-
+```
 
 # DroneHunter Dev
 ***
@@ -167,6 +171,23 @@ git submodule update --init --recursive
 ***
 Just using the [intellij toolbox](https://www.jetbrains.com/help/clion/installation-guide.html#toolbox_linux) has proven to be the most stable way to do this
 
+# PWA Shortcuts. 
+
+Looks like Brave updated how to install shortcuts for sites. Now the way to do it is 
+- go to the site, then in the search bar click this icon 
+
+![image](https://github.com/user-attachments/assets/7be91ed3-7a6c-4052-a5e2-b8c347958ed0)
+- then click install
+
+![image](https://github.com/user-attachments/assets/a38f5572-911f-48d5-a81f-4db82f8c00b3)
+- then add it to favorites if you want to keep it on your bar
+
+I do this for Teams and Outlook
+***
+
+# Mounting Stroage drive
+in `/etc/fstab` add this line to the end `/dev/nvme1n1p1 /mnt/storage ext4 defaults  0  0`
+then add a symlink `ln -s ~/Logs /mnt/storage
 
 # System Settings
 ***
@@ -176,6 +197,7 @@ Just using the [intellij toolbox](https://www.jetbrains.com/help/clion/installat
  - for some reason on U24 the terminal text is huge So i just set that to monospace 11
  - Set time to use AM/PM (System -> Date and Time)
  - turn off terminal beeping (in terminal settings)
+ - disable caps lock (using gnome-tweaks) Keyboard->Caps Lock Behavior : Make Caps Lock an additional Ctrl
 
 
 
