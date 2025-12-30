@@ -31,7 +31,7 @@ Then set up bitwarden for all of the password stuff
 
 # Apt installs
 ***
-`sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip gparted, exfat-utils exfat-fuse nmap pulseaudio`
+`sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip gparted, exfat-utils exfat-fuse nmap pulseaudio tree`
 
 the usb-creator-gtk (called startup disk creator) is good for making bootable drives
 baobab (called disk usage analyzer)
@@ -86,7 +86,8 @@ Then these are some prerequisites for the the plugins i use
   - `system-monitor-next` - Configurable computer status history
   - `ddterm` - auto hide terminal compatible with wayland (replacing terminator for me)
     - I configure this to launch with F1 and to launch tmux 4 terminals
-
+  - `caffeine` - This is a quick button click to prevent computer from sleeping
+  - `LAN IP Address` - This shows my ip address in the top bar
 
 ## Workflow tools
 `sudo apt install tmux guake zsh`
@@ -171,6 +172,18 @@ git submodule update --init --recursive
 ***
 Just using the [intellij toolbox](https://www.jetbrains.com/help/clion/installation-guide.html#toolbox_linux) has proven to be the most stable way to do this
 
+Then follow this [guide](https://fortemtech.atlassian.net/wiki/spaces/DS/pages/729972775/DroneHunter+CLion+Guide) for setting up the projects with CLion
+
+I had to set up clion a bit different to get this to work. 
+CMAKE OPTIONS:
+```
+-DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=1 -DENABLE_COVERAGE=1 -DPython3_EXECUTABLE=/usr/bin/python3
+```
+ENVIRONMENT
+```
+AMENT_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install:/opt/ros/jazzy;CMAKE_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install:/opt/ros/jazzy;PYTHONPATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages
+```
+
 # PWA Shortcuts. 
 
 Looks like Brave updated how to install shortcuts for sites. Now the way to do it is 
@@ -187,7 +200,13 @@ I do this for Teams and Outlook
 
 # Mounting Stroage drive
 in `/etc/fstab` add this line to the end `/dev/nvme1n1p1 /mnt/storage ext4 defaults  0  0`
-then add a symlink `ln -s ~/Logs /mnt/storage
+then add a symlink `ln -s /mnt/storage ~/Logs`
+
+# Other Software
+ - TexStudio - Editor for latex. pretty good `sudo apt install texlive-full texstudio`
+ - [TexText](https://textext.github.io/textext/install/linux.html) Plugin for inkscape. This is used for creating latex text in figures. Just follow the instructions there
+ - [Mono/Mission Planner](https://ardupilot.org/planner/docs/mission-planner-installation.html)
+ - [Tracker](https://opensourcephysics.github.io/tracker-website/) Physics tracker software (use for net modeling)
 
 # System Settings
 ***
