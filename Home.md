@@ -1,4 +1,4 @@
 - [Helpful Tips I Have Come Accross](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Helpful-Ubuntu-Tips)
 - [Audio Settings and udev rules](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Keep-audio-settings-when-plugged-into-dock--Crash-course-on-Udev-rules)
 - [Callback Functions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Component-Callback-Functions)
-- [Ubuntu 24 full insatll instructions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Ubuntu-24.04-(Work))
+- [Ubuntu 24 full install instructions](https://github.com/jacobmoroni/ubuntu_hacks/wiki/Ubuntu-24.04-(Work))
