@@ -1,8 +1,8 @@
 # Initial Setup
 ***
-`sudo apt update`
-
-`sudo apt upgrade -y`
+```
+sudo apt update && sudo apt upgrade -y
+```
 
 # Boot Repair
 ***
@@ -49,7 +49,7 @@ git-lfs -- handles large git files
 shotwell -- image cropping
 mpv -- really good video player
 
-# Git
+# Git Configuring
 ***
 ## Git Config
 `git config --global user.email "jacobmoroniolson@gmail.com" && git config --global user.name "Jacob Olson"`
@@ -97,7 +97,6 @@ Then these are some prerequisites for the the plugins i use
  - run the following line to install oh-my-zsh
 `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
  - copy the .zshrc file into the home directory
-
  - then run to change shells to z shell
 
 `chsh -s /bin/zsh $USER`
