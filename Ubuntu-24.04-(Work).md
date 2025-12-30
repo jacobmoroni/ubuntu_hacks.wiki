@@ -31,7 +31,7 @@ Then set up bitwarden for all of the password stuff
 
 # Apt installs
 ***
-`sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip gparted, exfat-utils exfat-fuse nmap`
+`sudo apt install htop vim vim-gtk3 curl git ssh git-gui usb-creator-gtk baobab avahi-daemon avahi-utils ipython3 python3-pip gparted, exfat-utils exfat-fuse nmap pulseaudio`
 
 the usb-creator-gtk (called startup disk creator) is good for making bootable drives
 baobab (called disk usage analyzer)
@@ -79,10 +79,8 @@ Then these are some prerequisites for the the plugins i use
 - These are the extensions that I have set up right now
   - `TopHat` - Computer monitor (Realtime core, memory, storage, network)
     - I edit this one to update more frequently. default is like 1 hz.
-    - The file is `~/.local/share/gnome-shell/extensions/tophat@fflewddur.github.io/
-    - TODO: Need to figure out how speed it up for new version
-
-
+    - The file is `~/.local/share/gnome-shell/extensions/tophat@fflewddur.github.io/vitals.js
+      - Then edit line 11 `SummaryIntervalDefault`. I set it to 0.5 and then did the "Fast" update rate 
   - `Frippery Move Clock` - Moves clock to the right for more room for extensions
   - `OpenWeather` - Weather forecast and conditions
   - `system-monitor-next` - Configurable computer status history
@@ -119,7 +117,7 @@ I am using this to configure like terminator (doesnt work with wayland)
 To do this I am also just leaning into tmux.
 In preferences: 
  - Turn off animation
- - Command -> Custom Command: `tmux new-session -s 'tmux' \; split-window -h \; split-window -v \; select-pane -t 1 \; split-window -v`
+ - Command -> Custom Command: `tmux new-session \; split-window -h \; split-window -v \; select-pane -t 1 \; split-window -v`
  - Keyboard Shortcuts: 
    - Toggle Terminal Window: <kbd>F1<\kbd>
    - Disable Increase Window Size and Decrease Window Size
@@ -147,10 +145,10 @@ sudo apt update
 sudo apt install code
 ```
 
-#JAVA
-sudo apt install openjdk-17-jdk openjdk-17-jre
+# JAVA
+sudo apt install openjdk-11-jdk openjdk-11-jre
 add these lines to you .bashrc or .zshrc
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 export PATH=$PATH:$JAVA_HOME/bin
 
 
@@ -165,6 +163,9 @@ git submodule update --init --recursive
 ./scripts/build.sh
 ```
 
+# IntelliJ Products
+***
+Just using the [intellij toolbox](https://www.jetbrains.com/help/clion/installation-guide.html#toolbox_linux) has proven to be the most stable way to do this
 
 
 # System Settings
