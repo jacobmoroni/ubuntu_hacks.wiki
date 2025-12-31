@@ -5,7 +5,8 @@ sudo apt update && sudo apt upgrade -y
 ```
 
 Then setup nvidia drivers
-in `Software & Updates` -> `Additional Drivers` Select an NVIDIA driver then click <kbd>Apply Changes<\kbd> 
+in `Software & Updates` -> `Additional Drivers` Select an NVIDIA driver then click <kbd> Apply Changes </kbd>.
+
 When I did this 580 was available but was giving me some issues with the monitors so I switched to 570 and it is working
 ***
 
@@ -136,6 +137,9 @@ Make sure the gnome browser extension is installed then these are the gnome exte
 Copy .tmux.conf from dotfiles to home directory
 ## guake 
 run `guake --restore-preferences guake_prefs` (guake_prefs is a file in the ubuntu hacks repo)
+
+I have guake aliased to show/hide with F2 in my aliases file
+
 ## oh my zsh
  - run the following line to install oh-my-zsh
 `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
@@ -171,7 +175,7 @@ In preferences:
  - Turn off animation
  - Command -> Custom Command: `tmux new-session \; split-window -h \; split-window -v \; select-pane -t 1 \; split-window -v`
  - Keyboard Shortcuts: 
-   - Toggle Terminal Window: <kbd>F1<\kbd>
+   - Toggle Terminal Window: <kbd>F1</kbd>
    - Disable Increase Window Size and Decrease Window Size
 
 ## ipython setup
