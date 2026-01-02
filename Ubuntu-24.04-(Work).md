@@ -135,10 +135,15 @@ Make sure the gnome browser extension is installed then these are the gnome exte
 
 ## tmux
 Copy .tmux.conf from dotfiles to home directory
+
 ## guake 
 run `guake --restore-preferences guake_prefs` (guake_prefs is a file in the ubuntu hacks repo)
 
-I have guake aliased to show/hide with F2 in my aliases file
+For wayland, we need to create a keyboard shortcut for guake to show and hide
+
+Settings -> Keyboard -> View and Customize Shortcuts -> Custom Shortcuts
+
+I set it to <kbd> F2 </kbd> and the command is `guake -t`
 
 ## oh my zsh
  - run the following line to install oh-my-zsh
@@ -204,6 +209,15 @@ in `/etc/fstab` add this line to the end
 NOTE: This will mount drive /dev/nvme1n1p1 to /mnt/storage permanently. So make sure that drive is configured to the one that you want for it 
 
 then add a symlink `ln -s /mnt/storage ~/Logs`
+
+## Internal Audio shortcut
+When plugging into a dock, sometimes the audio gets messed up so this is a hot key to set everything back to the internal speaker and microphone
+
+Settings -> Keyboard -> View and Customize Shortcuts -> Custom Shortcuts
+
+I set it to <kbd> Shift </kbd> + <kbd> F1 </kbd>
+
+and the command is `bash /home/jacobolson/projects/ubuntu_hacks/helper_scripts/set_internal_audio.sh`
 ***
 
 # DroneHunter Dev
