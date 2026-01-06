@@ -269,6 +269,31 @@ AMENT_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anans
 ## Tracker
  [Instructions](https://opensourcephysics.github.io/tracker-website/) Physics tracker software (use for net modeling)
 
+# Cyber Security
+Get the files from Noel
+ - Velociraptor
+ - Arctic Wolf
+ - There was another one
+
+# Sleeping and waking up fix
+As of right now, when I try to wake my computer up from a suspend. Most of the UI doesnt render. Apparently this is a bug with wayland and the GPU. So to fix it you essentially tell the GPU to back up its VRAM and then when it wakes up it is supposed to recover. [here](https://www.reddit.com/r/linux_gaming/comments/1m5zgie/gnome_desktop_issue_after_wake_up_rtx5090/) is the thread I found this on
+
+ - create a file `sudo vim /etc/modprobe.d/nvidia-preserve-vram.conf`
+ - Add the following to the file
+```
+options nvidia NVreg_PreserveVideoMemoryAllocations=1
+options nvidia NVreg_TemporaryFilePath=/var/tmp # I think the default is /tmp, pick another path if you want
+```
+ - The run the following in order
+```
+sudo systemctl unmask nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service
+sudo systemctl enable nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service
+sudo update-initramfs -u
+```
+ - Then reboot
+ - You can verify it is working with this `cat /proc/driver/nvidia/params | grep PreserveVideoMemoryAllocations`
+
+
 # System Settings
 ***
  - Dark Mode
