@@ -260,6 +260,20 @@ ENVIRONMENT
 ```
 AMENT_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install:/opt/ros/jazzy;CMAKE_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install:/opt/ros/jazzy;PYTHONPATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages
 ```
+
+Also even with those changes, I needed some of the tests to have some additional environment flags in order to work.
+
+To get this working you need to create a new template in clion for Google Tests and CMake Applications To do this click the 3 dots on the test run in the upper bar and edit configuration 
+<img width="832" height="571" alt="image" src="https://github.com/user-attachments/assets/b636f1d8-3aea-401f-b524-9ffaa8936287" />
+Then click `Edit configuration templates...`
+Then in CMake Application 
+<img width="180" height="38" alt="image" src="https://github.com/user-attachments/assets/7533876b-b66d-4f7a-985d-802dc2eb7e1b" />
+and Google Test 
+<img width="129" height="35" alt="image" src="https://github.com/user-attachments/assets/3558d5c0-4926-40f1-a2b0-769c33e4c908" />
+add this into the Environment Variables field:
+```
+AMENT_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install:/opt/ros/jazzy;LD_LIBRARY_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anansi_ros/install/lib:/opt/ros/jazzy/lib:$LD_LIBRARY_PATH
+```
 ## TexText
 [Instructions](https://textext.github.io/textext/install/linux.html) Plugin for inkscape. This is used for creating latex text in figures. Just follow the instructions there
 
