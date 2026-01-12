@@ -132,6 +132,7 @@ Make sure the gnome browser extension is installed then these are the gnome exte
   - I configure this to launch with F1 and to launch tmux 4 terminals
 - `caffeine` - This is a quick button click to prevent computer from sleeping
 - `LAN IP Address` - This shows my ip address in the top bar
+- `Easy Docker Containers` - This shows docker containers that are running
 
 ## tmux
 Copy .tmux.conf from dotfiles to home directory
