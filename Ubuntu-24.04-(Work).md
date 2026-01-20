@@ -173,6 +173,10 @@ I think having one for the .aliases file will be helpful too
 
 `ln -s ~/projects/ubuntu_hacks/dotfiles/.aliases ~/.aliases`
 
+## pylintrc
+I have my pylintrc stuff configured to do pylint the way I like so just create a symlink for this one too
+`ln -s ~/projects/ubuntu_hacks/dotfiles/.pylintrc ~/.pylintrc`
+
 ## ddterm
 I am using this to configure like terminator (doesnt work with wayland)
 
