@@ -213,6 +213,25 @@ in `/etc/fstab` add this line to the end
 ```
 NOTE: This will mount drive /dev/nvme1n1p1 to /mnt/storage permanently. So make sure that drive is configured to the one that you want for it 
 
+UPDATE: the partition numbers can change so there is a safer way to do this:
+ 1. use the gui to mount the drive into /media (just open the drive up so you can see its contents) pay attention where it is mounted
+ 2. run `lsblk -f` to see where this drive is located: 
+    Example:
+```
+nvme0n1
+└─nvme0n1p1
+         ext4   1.0   Storage f4b8582f-84d6-4ee3-bdc3-96f5c86b8ebd  300.8G    63% /media/jacobolson/Storage
+```
+  3. This means the storage drive (currently mounted at /media/jacobolson/Storage) is nvme0n1p1
+  4. run `blkid /dev/nvme0n1p` (or whatever the location is). It will return something like this
+```
+/dev/nvme0n1p1: LABEL="Storage" UUID="f4b8582f-84d6-4ee3-bdc3-96f5c86b8ebd" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="89848ea5-f5ec-4e84-ba01-6c181a0478c9"
+```
+  5. then copy the UUID and mount that in /etc/fstab:
+```
+UUID="f4b8582f-84d6-4ee3-bdc3-96f5c86b8ebd" /mnt/storage ext4 defaults  0  0
+```
+
 then add a symlink `ln -s /mnt/storage ~/Logs`
 
 ## Internal Audio shortcut
