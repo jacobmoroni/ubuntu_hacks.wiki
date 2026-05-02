@@ -156,10 +156,7 @@ I set it to <kbd> F2 </kbd> and the command is `guake -t`
  - you will need to log out for this to take effect
  - also don't forget to change the ros sourced stuff from devel/setup.bash to devel/setup.zsh
  - I have some modified changes to the zsh theme that I use to show some extra info. to get that. `cd .oh-my-zsh` then I do the following:
-    - `git remote add github git@github.com:jacobmoroni/ohmyzsh.git` (Adds my repo as an alternative remote called github)
-    - `git checkout github/add-stash-info` (checks out the latest hash of my branch)
-    - `git switch -c add-stash-info` (creates a new local branch for this)
-    - then to push it up, I just do a `git push --mirror github` this allows me to pull in the latest oh-my-zsh changes when I want. There is probably a better way to do this, but this is how I am doing it so far
+    - `gcp ~/projects/ubuntu_hacks/dotfiles/stash-prompt.zsh ~/.oh-my-zsh/custom/`
  - Apply my settings by copying the `.zshrc` config from the dotfiles in ubuntu-hacks to the home directory
 
 Zsh by default will error if an empty for loop is found. there are some of the aliases that can do this (bash just fails silently) to match that behavior we need to do `setopt no_nomatch` this will allow for those cases to fail silently
@@ -189,7 +186,8 @@ In preferences:
    - Disable Increase Window Size and Decrease Window Size
 
 ## ipython setup
-copy `ipython_config.py` from this repo into `~/.ipython/profile_default` to automatically import numpy and matplotlib into ipython
+ - open ipython once so that it initializes everything
+ - `ln -s ~/projects/ubuntu_hacks/ipython_config.py ~/.ipython/profile_default/ipython_config.py`to automatically import numpy and matplotlib into ipython
 
 ## vim
 cmake is required for for the setupvim script I just apt installed it with 
@@ -311,7 +309,7 @@ AMENT_PREFIX_PATH=/home/jacobolson/projects/dronehunter-dev/src/production/anans
 Get the files from Noel
  - Velociraptor
  - Arctic Wolf
- - There was another one
+ - There was another one (sentinel one?)
 
 # Sleeping and waking up fix
 As of right now, when I try to wake my computer up from a suspend. Most of the UI doesnt render. Apparently this is a bug with wayland and the GPU. So to fix it you essentially tell the GPU to back up its VRAM and then when it wakes up it is supposed to recover. [here](https://www.reddit.com/r/linux_gaming/comments/1m5zgie/gnome_desktop_issue_after_wake_up_rtx5090/) is the thread I found this on
