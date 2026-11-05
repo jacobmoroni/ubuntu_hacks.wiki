@@ -116,7 +116,9 @@ sudo apt install code
 
 `git config --global credential.helper "cache --timeout=3600"`
 
-This sets a timeout so you only have to log into gitlab/github once per hour when using https
+`git config --global pull.rebase false`
+
+This sets a timeout so you only have to log into gitlab/github once per hour when using https and also sets to pull in merges on top of your changes
 
 ## SSH Keys
 `ssh-keygen -t rsa -b 4096 -C "jacobmoroniolson@gmail.com"`
@@ -141,6 +143,8 @@ Make sure the extension-manager is installed, then run it `extension-manager`
 - `LAN IP Address` - This shows my ip address in the top bar
 - `Easy Docker Containers` - This shows docker containers that are running
 
+Also in the claude-tools repo I set up the claude usage plugin as well
+
 ## oh my zsh
  - run the following line to install oh-my-zsh
  - symlink the .zshrc file into the home directory
@@ -150,7 +154,7 @@ ln -s ~/projects/ubuntu_hacks/dotfiles/.zshrc ~/.zshrc
 ln -s ~/projects/ubuntu_hacks/dotfiles/.aliases ~/.aliases
 chsh -s /bin/zsh $USER
 cp ~/projects/ubuntu_hacks/dotfiles/stash-prompt.zsh ~/.oh-my-zsh/custom/
-
+```
  - you will need to log out for this to take effect
  - also don't forget to change the ros sourced stuff from devel/setup.bash to devel/setup.zsh
  - I have some modified changes to the zsh theme that I use to show some extra info. to get that.
@@ -185,6 +189,7 @@ In preferences:
  - Keyboard Shortcuts: 
    - Toggle Terminal Window: <kbd>F1</kbd>
    - Disable Increase Window Size and Decrease Window Size
+ - Also set tabs to auto show so when you only have one tab, you dont have the tab bar
 
 ## ipython setup
  - open ipython once so that it initializes everything
@@ -313,33 +318,47 @@ Get the files from Noel
  - Arctic Wolf
  - sentinel agent linux
 
-# Sleeping and waking up fix
-As of right now, when I try to wake my computer up from a suspend. Most of the UI doesnt render. Apparently this is a bug with wayland and the GPU. So to fix it you essentially tell the GPU to back up its VRAM and then when it wakes up it is supposed to recover. [here](https://www.reddit.com/r/linux_gaming/comments/1m5zgie/gnome_desktop_issue_after_wake_up_rtx5090/) is the thread I found this on
+# NeoVim
+`git clone https://github.com/jacobmoroni/NeoVimSetup`
+then run setup.sh to set it up.
 
- - create a file `sudo vim /etc/modprobe.d/nvidia-preserve-vram.conf`
- - Add the following to the file
+# Install docker
 ```
-options nvidia NVreg_PreserveVideoMemoryAllocations=1
-options nvidia NVreg_TemporaryFilePath=/var/tmp # I think the default is /tmp, pick another path if you want
-```
- - The run the following in order
-```
-sudo systemctl unmask nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service
-sudo systemctl enable nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service
-sudo update-initramfs -u
-```
- - Then reboot
- - You can verify it is working with this `cat /proc/driver/nvidia/params | grep PreserveVideoMemoryAllocations`
+# Remove old versions if present
+sudo apt remove docker docker-engine docker.io containerd runc
 
+# Install prerequisites
+sudo apt update
+sudo apt install ca-certificates curl
+
+# Add Docker's official GPG key
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# Install Docker Engine
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+# Verify
+sudo docker run hello-world
+```
 
 # System Settings
 ***
  - Dark Mode
  - Icon Size -- Small
  - Tray Icon Size -- 34
- - for some reason on U24 the terminal text is huge So i just set that to monospace 11
+ - font gets overridden by the NeoVim
  - Set time to use AM/PM (System -> Date and Time)
  - turn off terminal beeping `gsettings set org.gnome.desktop.sound event-sounds false`
  - disable caps lock (using gnome-tweaks) Keyboard->Caps Lock Behavior : Make Caps Lock an additional Ctrl
+ - `ccache --max-size 30G`
 
 
